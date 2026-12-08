@@ -14,8 +14,8 @@ Everything stays on your computer. The app reads the files you give it and write
 folder. It sends nothing anywhere, has no language model and needs no key. **It never sends, pays, deletes or
 changes anything.** The Tally file is written for you to import; the tool never posts into Tally.
 
-**What has been tested:** the reader has been run on invented statements in four made-up layouts, made by the
-sample maker in this repository, and on 100 more made the same way (numbers below). **It has not yet been run on a
+**What has been tested:** the reader has been run on invented statements in five made-up layouts, made by the
+sample maker in this repository, on 125 more made the same way, and on 50 in two harder layouts (numbers below). **It has not yet been run on a
 real bank's PDF.** Real banks will have layouts I did not make. When a statement does not tie out with the columns
 found, the column screen lets you fix them on the page, and the proof tells you whether the fix worked. If your
 bank's statement cannot be read, please open an issue with the layout described (no real data).
@@ -42,13 +42,14 @@ bankledger app
 
 **Container:** `docker compose up` in the repository folder, or
 `docker run --rm -p 127.0.0.1:8766:8766 -v "$PWD/bankledger-data:/data" bankledger` after
-`docker build -t bankledger .`, then open http://127.0.0.1:8766.
+`docker build -t bankledger .`, then open http://127.0.0.1:8766. The container has not been built or run yet (see
+"Other limits" below).
 
 The app opens at http://127.0.0.1:8766. Keep its window open while you work. Your accounts, layouts and statements
 are kept in the folder `bankledger-data` in your home folder (`bankledger app --data <folder>` to use another one,
 for example a drive that is backed up).
 
-New to it? Click **Try the sample statements**. It puts invented statements from four invented banks on your
+New to it? Click **Try the sample statements**. It puts invented statements from five invented banks on your
 computer (one of them locked with the password `RAVI1507`, one with a planted wrong balance, one scanned) and says
 how to try the whole job with them.
 
@@ -65,7 +66,10 @@ password is used once to open the file and is never saved or written to a log.
 each column shaded and named: Date, Description, Reference, Debit, Credit (or one Amount column with Dr/Cr or
 brackets), Balance. If a column edge is in the wrong place, drag it. If a column is named wrong, pick the right
 name. If two columns were joined, split them; if one was split, join them. The rows read with these columns and
-whether they tie out update as you go, so you can see when it is right. Then save the layout.
+whether they tie out update as you go, so you can see when it is right. Some banks print the date and amounts on
+the last line of each row, under the description. The switch **The description starts above the line with the
+amounts** is set from the statement itself; flip it if the descriptions in the preview sit one row off. Then save
+the layout.
 
 **Next month: nothing to set up.** A statement whose headings match a layout you approved is read straight away.
 If the bank changes its design, the app notices the headings are different and asks you to check the columns again.
@@ -78,6 +82,12 @@ If the bank changes its design, the app notices the headings are different and a
 - balances carried forward and brought forward at page breaks, where the bank prints them,
 - whether this statement's opening balance is last month's closing balance (a missing statement shows here),
 - whether the account number on the statement ends in the digits you saved.
+
+The proof checks money, not words. A description joined to the wrong row does not change any balance, so the
+proof screen says so in one line: look over the descriptions the first time you use a bank. Rows whose
+description needs a look carry a note in the app and in the check status column of every export: a description
+that came out empty, and a description that crosses a page break where the next page has no headings (the
+continuation is joined, but the tool cannot be sure).
 
 Each statement gets one of three results. **Ties out**: every check agrees. **Does not tie out**: at least one check
 fails; the rows that fail are listed with a picture of that part of the page and a plain reason. **Partly checked**:
@@ -116,15 +126,20 @@ are never changed.
    Particulars and Description are all descriptions; Withdrawal and Debit are money out; and so on).
 3. **Column edges** are placed in the widest gap between the headings where no number crosses. In a ruled table
    the table's own lines are used.
-4. **Rows.** A row starts on a line with a money-in or money-out amount. Lines under it with only description text
-   belong to it, also across a page break. Balance brought forward, carried forward, opening and closing lines are
-   not rows; they are kept for the check. A row with no date of its own takes the date above it, or the date of its
-   merged date cell when the date column is ruled into cells.
-5. **The date format** is the one that reads the most dates in the Date column (31/10/2026, 31-Oct-2026,
+4. **Rows.** A row is anchored on the line with its money-in or money-out amount. Lines with only description text
+   belong to it: the lines under it, or, when the layout says the description starts above the line with the
+   amounts, the lines above it. This also works across a page break. On a page with no headings, text at the top
+   is joined to the last row of the page before and that row gets a note. Balance brought forward, carried
+   forward, opening and closing lines are not rows; they are kept for the check. A row with no date of its own
+   takes the date above it, or the date of its merged date cell when the date column is ruled into cells.
+5. **Which way descriptions wrap** is decided from the statement: text before the first row or after the last one,
+   the space between rows, and the words narrations usually start with (UPI, NEFT, ATM and so on). When these do
+   not agree clearly, the columns screen says so and asks you to check the switch.
+6. **The date format** is the one that reads the most dates in the Date column (31/10/2026, 31-Oct-2026,
    31 Oct 2026, 31-10-26 and others; day first).
-6. **The proof** runs on whole paise, so there is no rounding.
+7. **The proof** runs on whole paise, so there is no rounding.
 
-Steps 2, 3 and 5 make the first guess at a layout. A person checks it once, and from then on the same statement and
+Steps 2, 3, 5 and 6 make the first guess at a layout. A person checks it once, and from then on the same statement and
 layout always give the same rows.
 
 ## What it never does
@@ -148,39 +163,54 @@ commit your data folder to a public repository; the `.gitignore` leaves out `ban
 
 ## Measured, and what still fails
 
-`bankledger evaluate --variants 25` reads the sample set and 100 more invented statements with a known answer, with
-the layout found by the rules alone (no person fixing columns, which is harder than in the app). On 2026-12-08
-([report](reports/2026-12-08-evaluation.md)):
+`bankledger evaluate --variants 25` reads the sample set, 125 more invented statements and 50 in two harder layouts,
+all with a known answer, with the layout found by the rules alone (no person fixing columns, which is harder than
+in the app). On 2026-12-08 ([report](reports/2026-12-08-evaluation-2.md); the first report of the same day, before
+the fixes in the changelog, is [here](reports/2026-12-08-evaluation.md)):
 
 | Set | Statements | Pages | Rows known | Rows exactly right | Result right | Planted bad rows caught | Good rows flagged |
 |---|---|---|---|---|---|---|---|
-| Sample set (4 layouts, 1 locked) | 5 | 13 | 275 | 275 | 5 of 5 | 1 of 1 | 0 |
-| More from the sample maker | 100 | 241 | 5,316 | 5,316 | 100 of 100 | 27 of 27 | 0 |
+| Sample set (5 layouts, 1 locked) | 6 | 15 | 324 | 324 | 6 of 6 | 1 of 1 | 0 |
+| More from the sample maker (5 layouts) | 125 | 300 | 6,648 | 6,648 | 125 of 125 | 38 of 38 | 0 |
+| Headings on the first page only | 25 | 65 | 1,422 | 1,422 | 25 of 25 | none planted | 0 |
+| Amounts on the last line, no space between rows | 25 | 56 | 1,422 | 1,422 | 25 of 25 | none planted | 0 |
 
 "Exactly right" means date, description, reference, debit, credit and balance all equal the known answer.
-Reading, finding the layout and checking took about 0.05 seconds a page; through the app, which also draws a
-picture of every page, about 0.23 seconds a page. The locked sample asks for its password, a wrong password is
+The fifth sample bank (Lotus Pond) prints the date and amounts on the last line of each row, and its first row fits
+on one line, so there is no stray text before the first row to give the layout away. The switch was set right by
+itself on all 26 Lotus statements and all 25 of the harder kind. In the first-page-headings layout, 19 rows cross
+a page break: all 19 came out right and all 19 carry the note "Check this description, it crosses a page break".
+On the statements of the first report, the amounts-on-the-last-line layout went from 41 of 347 descriptions right
+to 347 of 347, and the first-page-headings layout from 345 of 347 to 347 of 347.
+
+Reading, finding the layout and checking took about 0.06 seconds a page; through the app, which also draws a
+picture of every page, about 0.27 seconds a page. The locked sample asks for its password, a wrong password is
 refused with a plain message, and the scanned copy gets the "scanned" message.
 
 These numbers are on statements made by the same sample maker the reader was built against. They show the rules
 work on new rows, page breaks and planted faults. They do not show it works on your bank. Treat them as what it can
 do on known cases, not as a promise.
 
-**What fails, measured on two extra invented layouts:**
+**What still fails or is not proved, measured:**
 
-- **Amounts on the last line of a wrapped description** (some banks print the description first and the amounts
-  at the bottom of the row). Amounts, dates and balances are still right and checked, so the statement ties out,
-  but 306 of 347 descriptions sit one row off. The app shows a warning: "Description text comes before the first
-  row". Do not use the descriptions from such a bank in 0.1.
-- **Headings printed on the first page only.** Rows are read, but a description that crosses a page break loses
-  its second part (2 of 347 rows), with no warning.
-
-**The proof checks money, not words.** A description joined to the wrong row, or a reference cut short, does not
-change any balance, so the proof cannot see it. Look over the descriptions the first time you use a new bank.
+- **Which way descriptions wrap, when narrations use other words.** The rule leans partly on the words narrations
+  usually start with. With that word list switched off, on the layout with amounts on the last line and no space
+  between rows, it was right and sure on 10 of 25 statements and said it was not sure on the other 15 (it then
+  guessed wrong; the columns screen asks you to check the switch). It was never wrong while saying it was sure, and
+  layouts with space between rows were right on 75 of 75. A real bank with its own wording and tight rows may need
+  the switch set by hand once.
+- **A description that crosses into a page with no headings** is joined to the row before, but the tool cannot
+  prove it belongs there, so the row is marked to look over. It does not block the export.
+- **The proof checks money, not words.** A description joined to the wrong row, or a reference cut short, does not
+  change any balance, so the proof cannot see it. The proof screen says so. Look over the descriptions the first
+  time you use a new bank.
 
 Other limits:
 
 - Never run on a real bank's PDF yet.
+- The automated checks (tests on Python 3.10 and 3.12, Linux and Windows) have not run yet either; they first run
+  when the repository is published. The tests were run by hand: all 84 pass on Python 3.12 and 3.13 (Linux), and
+  on Python 3.10 (Linux) 82 pass and the 2 browser tests skip because that machine has no headless browser.
 - Scanned statements are not read (version 0.2 may add text recognition).
 - A statement must have a running balance column. Without one, only the closing balance could be checked, and
   version 0.1 does not read such statements.
@@ -188,8 +218,9 @@ Other limits:
 - Dates without a year (31 Oct) are not read.
 - The Tally file follows Tally's XML import format for vouchers but has not been imported into a real Tally yet.
   Every entry goes to one other ledger (Suspense A/c by default) for you to sort in Tally.
-- The container image is built in the automated checks on every change, the app is started in it and asked for its
-  home page, and a sample statement is converted in it. `docker compose up` has not been tried.
+- The container has not been built or run yet. The automated checks are set up to build the image, start the app
+  in it, ask it for its home page and convert a sample statement in it, but that workflow has never run: it first
+  runs when this repository is published. `docker compose up` has not been tried either.
 - One person at a time. There is no login: anyone who can use the computer can open the page while the app runs.
 
 ## Command line (for people who script it)
