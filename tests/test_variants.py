@@ -29,14 +29,33 @@ def test_more_variants(tmp_path, layout):
         assert [s["n"] for s in pr["rows"] if s["status"] == "fail"] == [i + 1 for i in tr["planted"]]
 
 
-def test_amounts_on_last_line_is_warned(tmp_path):
-    """A layout 0.1 does not handle: the amounts and balances are still right and checked, the descriptions are off,
-    and the person is warned."""
+@pytest.mark.parametrize("layout", ["lotus", "lotus_even"])
+def test_amounts_on_last_line(tmp_path, layout):
+    """Descriptions printed above the line with the amounts: every description lands on its own row, also when
+    the first row fits on one line and when there is no extra space between rows."""
     from bankledger.samples.generate import variant
-    tr = variant("lotus", 2000, tmp_path, plant_rate=0)
-    doc, t, p, pr = read_all(tmp_path / tr["file"])
-    assert [(r["debit"], r["credit"], r["balance"]) for r in tr["rows"]] == [(r.debit, r.credit, r.balance) for r in p.rows]
-    assert any(c["key"] == "text_first" for c in pr["checks"])
+    for seed in (601, 602, 603, 604):
+        tr = variant(layout, seed, tmp_path, plant_rate=0, first_short=seed % 2 == 0)
+        doc, t, p, pr = read_all(tmp_path / tr["file"])
+        assert t.desc_above is True
+        assert [{f: r[f] for f in FIELDS} for r in tr["rows"]] == [{f: getattr(r, f) for f in FIELDS} for r in p.rows]
+        assert not any(c["key"] == "text_first" for c in pr["checks"])
+
+
+def test_headings_on_first_page_only(tmp_path):
+    """A description that crosses into a page without headings is joined, and that row says so."""
+    from bankledger.samples.generate import variant
+    from bankledger.parse import CROSS_NOTE
+    for seed in (701, 702, 703):
+        tr = variant("heron", seed, tmp_path, plant_rate=0)
+        doc, t, p, pr = read_all(tmp_path / tr["file"])
+        assert [{f: r[f] for f in FIELDS} for r in tr["rows"]] == [{f: getattr(r, f) for f in FIELDS} for r in p.rows]
+        noted = [r.n for r in p.rows if r.note == CROSS_NOTE]
+        crossing = [r.n for r in p.rows if len({s[0] for s in r.spans}) > 1]
+        assert noted == crossing and len(noted) == tr["split_rows"]
+        if noted:
+            assert any(c["key"] == "descriptions" for c in pr["checks"])
+            assert pr["verdict"] == "ties"          # a note does not block
 
 
 def test_bundled_samples_are_reproducible(tmp_path, samples, truth):

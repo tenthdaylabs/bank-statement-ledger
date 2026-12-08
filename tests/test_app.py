@@ -187,8 +187,58 @@ def test_safety(app):
 def test_samples_route(app):
     a, store = app
     code, s = a.req("api/samples", {})
-    assert code == 200 and len(s["files"]) == 6 and s["password"] == "RAVI1507"
+    assert code == 200 and len(s["files"]) == 7 and s["password"] == "RAVI1507"
     slug = a.account("Peacock", "Peacock Sample Bank")
     code, up = a.req(f"api/accounts/{slug}/sample", {"file": "peacock_2026-10.pdf"})
     assert code == 200 and up["token"]
     assert a.req(f"api/accounts/{slug}/sample", {"file": "../x"})[0] == 404
+
+
+def test_description_above_switch(app, samples):
+    """Lotus prints the amounts on the last line of a row. The switch is set by itself, saved in the layout, and
+    flipping it moves the descriptions while the money proof still ties out (the proof does not check words)."""
+    a, store = app
+    slug = a.account("Green Chilli", "Lotus Pond Sample Bank")
+    code, r = a.read(slug, samples / "lotus_2026-10.pdf")
+    code, p = a.req(f"api/jobs/{r['job']}")
+    assert p["template"]["desc_above"] is True and p["desc_above"] is True
+    t = dict(p["template"], desc_above=False)
+    code, q = a.req(f"api/jobs/{r['job']}/preview", {"template": t})
+    assert q["proof"]["verdict"] == "ties"
+    assert [x["description"] for x in q["rows"]] != [x["description"] for x in p["rows"]]
+    code, d = a.req(f"api/jobs/{r['job']}/confirm", {"template": p["template"]})
+    assert d["statement"]["proof"]["verdict"] == "ties"
+    assert store.template(store.account(slug)["template"]).desc_above is True
+
+
+def test_same_headings_other_wrap_asks(app, samples, tmp_path):
+    """Two banks with the same headings but descriptions wrapped the other way: the saved layout of one is not
+    used for the other without a look."""
+    pytest.importorskip("reportlab")
+    from bankledger.samples.generate import variant
+    a, store = app
+    slug = a.account("Green Chilli", "Lotus Pond Sample Bank")
+    setup_and_confirm(a, slug, samples / "lotus_2026-10.pdf")
+    tr = variant("heron", 702, tmp_path, plant_rate=0)
+    other = a.account("Heron one", "Heron Sample Bank")
+    code, r = a.read(other, tmp_path / tr["file"])
+    assert r["status"] == "setup"
+    code, p = a.req(f"api/jobs/{r['job']}")
+    assert p["template"]["desc_above"] is False
+
+
+def test_persons_choice_is_kept_next_month(app, samples, tmp_path):
+    """The person flips the switch against what the rules saw and saves. The next statement from the same bank is
+    still read straight away with the person's choice; the layout is not asked about again every month."""
+    pytest.importorskip("reportlab")
+    from bankledger.samples.generate import variant
+    a, store = app
+    slug = a.account("Green Chilli", "Lotus Pond Sample Bank")
+    code, r = a.read(slug, samples / "lotus_2026-10.pdf")
+    code, p = a.req(f"api/jobs/{r['job']}")
+    code, d = a.req(f"api/jobs/{r['job']}/confirm", {"template": dict(p["template"], desc_above=False)})
+    t = store.template(store.account(slug)["template"])
+    assert t.desc_above is False and t.wrap_seen is True
+    tr = variant("lotus", 1503, tmp_path, plant_rate=0)
+    code, r2 = a.read(slug, tmp_path / tr["file"])
+    assert r2["status"] == "done"

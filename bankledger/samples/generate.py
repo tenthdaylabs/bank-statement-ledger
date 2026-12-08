@@ -3,7 +3,7 @@
     bankledger samples --out sample-statements          (copies the ready-made files)
     python -m bankledger.samples.generate OUT_DIR        (makes them again; needs reportlab)
 
-Four made-up layouts from four made-up banks. Every bank, account, person and company in them is invented, and
+Five made-up layouts from five made-up banks. Every bank, account, person and company in them is invented, and
 every page says SAMPLE DATA. None of them copies the name, logo, colours or design of a real bank.
 
     peacock  separate Withdrawal and Deposit columns, two-line headings, dd/mm/yyyy, balance carried and brought
@@ -14,8 +14,10 @@ every page says SAMPLE DATA. None of them copies the name, logo, colours or desi
              one planted row whose printed balance is wrong
     kite     a ruled table with merged date cells (one date for several rows, centred), dd Mon yyyy,
              Debit and Credit columns, closing balance after the table
+    lotus    the description starts above the line with the date and amounts (amounts on the LAST line of a
+             wrapped row), Debit and Credit columns; the first row fits on one line
 
-All four have descriptions that wrap onto two or three lines, some of them across a page break, and amounts in
+All five have descriptions that wrap onto two or three lines, some of them across a page break, and amounts in
 lakhs (1,23,456.78). truth.json holds every row as printed, so the reader can be measured against it.
 """
 from __future__ import annotations
@@ -189,7 +191,6 @@ LAYOUTS = {
             Col("desc", ["Transaction", "Details"], 150, 330), Col("debit", ["Debit"], 330, 405, "r"),
             Col("credit", ["Credit"], 405, 480, "r"), Col("balance", ["Balance"], 480, 559, "r")],
         carry=False, open_row="Balance Brought Forward", close_row=None, summary="end", ruled=True, merged=True),
-    # Stress layouts for the evaluation only (not in the sample set): what version 0.1 does not handle.
     "lotus": dict(
         bank="Lotus Pond Sample Bank", font="Helvetica", bold="Helvetica-Bold", size=8, pitch=10.5,
         date_fmt="%d/%m/%Y", cols=[
@@ -198,6 +199,15 @@ LAYOUTS = {
             Col("balance", ["Balance"], 492, 559, "r")],
         carry=False, open_row="Opening Balance", close_row="Closing Balance", summary=None, ruled=False, merged=False,
         amounts_last=True),
+    # Two more layouts for the evaluation only (not in the sample set).
+    "lotus_even": dict(
+        bank="Lotus Pond Sample Bank", font="Helvetica", bold="Helvetica-Bold", size=8, pitch=10.5,
+        date_fmt="%d/%m/%Y", cols=[
+            Col("date", ["Date"], 36, 84), Col("desc", ["Narration"], 88, 270), Col("ref", ["Ref No"], 274, 340),
+            Col("debit", ["Debit"], 344, 414, "r"), Col("credit", ["Credit"], 418, 488, "r"),
+            Col("balance", ["Balance"], 492, 559, "r")],
+        carry=False, open_row="Opening Balance", close_row="Closing Balance", summary=None, ruled=False, merged=False,
+        amounts_last=True, row_gap=0),
     "heron": dict(
         bank="Heron Sample Bank", font="Helvetica", bold="Helvetica-Bold", size=8, pitch=10.5,
         date_fmt="%d/%m/%Y", cols=[
@@ -207,12 +217,12 @@ LAYOUTS = {
         carry=False, open_row="Opening Balance", close_row="Closing Balance", summary=None, ruled=False, merged=False,
         repeat_header=False),
 }
-STRESS = {"lotus": "amounts printed on the last line of a wrapped description, not the first",
-          "heron": "column headings printed on the first page only"}
+EXTRA = {"heron": "column headings printed on the first page only",
+         "lotus_even": "amounts on the last line of a wrapped row, with no extra space between rows"}
 
 
 def statement_set() -> list[Statement]:
-    """The fixed sample set: two months of one account, and one month each of three other accounts."""
+    """The fixed sample set: two months of one account, and one month each of four other accounts."""
     oct1, nov1 = date(2026, 10, 1), date(2026, 11, 1)
     pea_oct = Statement("peacock_2026-10", "peacock", "Peacock Sample Bank", "Begumpet Sample Branch",
                         "Tamarind Lane Traders (sample)", "XXXXXXXX4471", oct1, 245118_40)
@@ -230,7 +240,18 @@ def statement_set() -> list[Statement]:
     kite = Statement("kite_2026-10", "kite", "Kite Sample Bank", "Malakpet Sample Branch",
                      "Ashoka Tailoring Works (sample)", "XXXXXXXXX7012", oct1, 318204_55)
     kite.rows = make_rows(41, oct1, kite.opening, 50)
-    return [pea_oct, pea_nov, mon, neem, kite]
+    lotus = Statement("lotus_2026-10", "lotus", "Lotus Pond Sample Bank", "Kompally Sample Branch",
+                      "Green Chilli Caterers (sample)", "XXXXXXX5310", oct1, 196442_80)
+    lotus.rows = make_rows(51, oct1, lotus.opening, 48)
+    short_first(lotus)
+    return [pea_oct, pea_nov, mon, neem, kite, lotus]
+
+
+def short_first(st: Statement) -> None:
+    """Make the first row's description fit on one line (the case where a rule that looks for text before the
+    first row would find none)."""
+    r = st.rows[0]
+    r.desc, r.ref = ("ATM CASH WITHDRAWAL ATM 12", "") if r.debit else ("CASH DEPOSIT BY SELF", "")
 
 
 def plant(st: Statement, i: int) -> None:
@@ -318,7 +339,7 @@ def render(st: Statement, path: Path, password: str | None = None) -> dict:
             continue
         ln = lines[i]
         if ln[0] == "row" and ln[2] == 0 and pages[-1] and pages[-1][-1][0] == "row":
-            y += 3   # a little air between transactions
+            y += lay.get("row_gap", 3)   # a little air between transactions
         pages[-1].append(ln)
         if ln[0] == "row" and ln[2] == 0:
             last_bal = st.rows[ln[1]].balance
@@ -392,7 +413,7 @@ def render(st: Statement, path: Path, password: str | None = None) -> dict:
             _, i, k, t = it
             r = st.rows[i]
             if k == 0 and row_spans and row_spans[-1][0] >= 0:
-                y += 3
+                y += lay.get("row_gap", 3)
             if k == (n_lines[i] - 1 if last else 0):
                 cells = _cell_texts(lay, r)
                 for key, s in cells.items():
@@ -538,13 +559,15 @@ def generate(out: str | Path) -> dict:
     return truth
 
 
-def variant(layout: str, seed: int, out: str | Path, plant_rate: float = 0.3) -> dict:
+def variant(layout: str, seed: int, out: str | Path, plant_rate: float = 0.3, first_short: bool = False) -> dict:
     """One more invented statement in a layout, for measuring on more than the fixed set."""
     rng = random.Random(seed)
     month = date(2026, rng.randint(1, 11), 1)
     st = Statement(f"{layout}_v{seed}", layout, LAYOUTS[layout]["bank"], "Sample Branch", "Variant Holder (sample)",
                    "XXXXXX" + str(rng.randint(1000, 9999)), month, rng.randint(80000, 900000) * 100 + rng.randint(0, 99))
     st.rows = make_rows(seed * 7 + 3, month, st.opening, rng.randint(20, 80))
+    if first_short:
+        short_first(st)
     if rng.random() < plant_rate:
         plant(st, rng.randrange(1, len(st.rows) - 1))
     p = Path(out) / f"{st.key}.pdf"

@@ -164,7 +164,8 @@ def find_header(page: Page, lines: list[Line] | None = None) -> Header | None:
                 continue
             if any(looks_like_date(w.text) or looks_like_amount(w.text) for w in other.words):
                 continue
-            if not all(role_of(oc.text) != "ignore" or _FILLER.match(oc.text) for oc in _cells(other)):
+            if not all((role_of(oc.text) != "ignore" or _FILLER.match(oc.text)) and len(oc.text.split()) <= 2
+                       and len(oc.text) <= 16 for oc in _cells(other)):
                 continue      # a description line under the headings, not more of the headings
             span0, span1 = cells[0].x0 - 10, cells[-1].x1 + 10
             if not all(span0 <= w.cx <= span1 for w in other.words):
@@ -191,6 +192,8 @@ class Template:
     date_format: str | None = None
     date_fill: str = "previous"         # "previous": a row with no date has the date above it; "cells": merged cells
     approved: str = ""
+    desc_above: bool = False            # True: a row's description starts above the line with its amounts
+    wrap_seen: bool | None = None       # what the rules saw on the statement this layout was approved on
     notes: list[str] = field(default_factory=list)
 
     def role_cols(self) -> dict[str, dict]:
@@ -231,7 +234,8 @@ class Template:
     def to_dict(self) -> dict:
         return {"id": self.id, "name": self.name, "approved": self.approved, "fingerprint": self.fingerprint,
                 "labels": self.labels, "label_cx": [round(x, 2) for x in self.label_cx],
-                "date_format": self.date_format, "date_fill": self.date_fill,
+                "date_format": self.date_format, "date_fill": self.date_fill, "desc_above": bool(self.desc_above),
+                "wrap_seen": self.wrap_seen,
                 "columns": [{"role": c["role"], "label": c.get("label", ""), "x0": round(float(c["x0"]), 2),
                              "x1": round(float(c["x1"]), 2)} for c in self.columns]}
 
@@ -246,7 +250,9 @@ class Template:
         cols.sort(key=lambda c: c["x0"])
         return cls(str(d.get("id") or ""), str(d.get("name") or "Layout"), str(d.get("fingerprint") or ""),
                    list(d.get("labels") or []), [float(x) for x in d.get("label_cx") or []], cols,
-                   d.get("date_format"), d.get("date_fill") or "previous", str(d.get("approved") or ""))
+                   d.get("date_format"), d.get("date_fill") or "previous", str(d.get("approved") or ""),
+                   bool(d.get("desc_above", False)),
+                   wrap_seen=d.get("wrap_seen") if isinstance(d.get("wrap_seen"), bool) else None)
 
     def save(self, folder: str | Path) -> Path:
         folder = Path(folder)
@@ -310,14 +316,22 @@ def _gutter(occ: list[int], a: float, b: float, step: float = 0.5, low: int = 0,
 
 
 def data_lines(doc: Doc, headers: dict[int, Header]) -> list[Line]:
-    """Lines under the headings that hold at least one amount: the rows that place the columns."""
+    """Lines under the headings that place the columns: lines with an amount, and lines of text that sit inside
+    the headings' width (wrapped descriptions; on some layouts the long part of a description is on these)."""
+    import re as _re
+    foot = _re.compile(r"page\s+\d+|computer[- ]generated|sample\s+(data|statement)|signature|statement|balance", _re.I)
     out = []
     for p in doc.pages:
         h = headers.get(p.n)
         if not h:
             continue
+        x0, x1 = h.cells[0].x0 - 20, h.cells[-1].x1 + 20
         for ln in lines_of(p.words):
-            if ln.top > h.bottom + 1 and any(looks_like_amount(w.text) for w in ln.words):
+            if ln.top <= h.bottom + 1:
+                continue
+            if any(looks_like_amount(w.text) for w in ln.words):
+                out.append(ln)
+            elif not foot.search(ln.text) and all(x0 <= w.x0 and w.x1 <= x1 for w in ln.words):
                 out.append(ln)
     return out
 
@@ -361,8 +375,9 @@ def propose(doc: Doc, name: str = "") -> Template | None:
         if c["role"] == "ignore":
             t.notes.append(f"I did not recognise the heading '{c['label']}'. It is set to 'not used'; "
                            "change it if it holds something the ledger needs.")
-    from .parse import fit_dates   # dates and merged cells are read from the page itself
+    from .parse import fit_dates, fit_wrap   # dates, merged cells and row shape are read from the page itself
     fit_dates(doc, t)
+    fit_wrap(doc, t)
     return t
 
 

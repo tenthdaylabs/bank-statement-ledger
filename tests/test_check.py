@@ -68,3 +68,19 @@ def test_both_debit_and_credit_fails():
 
 def test_no_rows():
     assert prove(mk([]))["verdict"] == "fails"
+
+
+def test_empty_description_is_marked():
+    from bankledger.layout import propose
+    from bankledger.parse import EMPTY_NOTE, parse
+    from bankledger.pdfread import Doc, Page, Word
+
+    def line(top, items):
+        return [Word(t, x, x + 6 * len(t), top, top + 8) for x, t in items]
+    words = line(100, [(36, "Date"), (100, "Narration"), (350, "Debit"), (420, "Credit"), (500, "Balance")])
+    words += line(112, [(36, "01/10/2026"), (100, "UPI/123/Kiran"), (340, "100.00"), (500, "900.00")])
+    words += line(124, [(36, "02/10/2026"), (340, "50.00"), (500, "850.00")])
+    doc = Doc("x.pdf", "0", [Page(1, 595, 842, words)])
+    p = parse(doc, propose(doc))
+    assert [r.note for r in p.rows] == ["", EMPTY_NOTE]
+    assert next(c for c in prove(p)["checks"] if c["key"] == "descriptions")["status"] == "warn"

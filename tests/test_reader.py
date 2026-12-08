@@ -13,7 +13,7 @@ def sample_truth(truth, name):
 
 FIELDS = ("date", "description", "reference", "debit", "credit", "balance")
 FILES = ["peacock_2026-10.pdf", "peacock_2026-11.pdf", "monsoon_2026-10_locked.pdf", "neem_2026-10.pdf",
-         "kite_2026-10.pdf"]
+         "kite_2026-10.pdf", "lotus_2026-10.pdf"]
 
 
 def read_all(path, pw=None):
@@ -50,6 +50,11 @@ def test_layouts_found(samples, truth):
     assert [c["role"] for c in t.columns] == ["date", "value_date", "description", "debit", "credit", "balance"]
     _, t, _, _ = read_all(samples / "peacock_2026-10.pdf")
     assert [c["label"] for c in t.columns][4:6] == ["Withdrawal Amt.", "Deposit Amt."]   # two-line headings joined
+    _, t, p, _ = read_all(samples / "lotus_2026-10.pdf")
+    assert t.desc_above is True                       # amounts on the last line of each row
+    assert len(p.rows[0].description) < 30            # the first row fits on one line (the mixed case)
+    _, t, _, _ = read_all(samples / "peacock_2026-10.pdf")
+    assert t.desc_above is False
     _, t, _, pr = read_all(samples / "monsoon_2026-10_locked.pdf", "RAVI1507")
     assert [c["role"] for c in t.columns] == ["date", "description", "reference", "amount", "balance"]
 

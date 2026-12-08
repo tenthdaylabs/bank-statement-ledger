@@ -36,6 +36,11 @@ LABELS = [
     ("debits", re.compile(r"total\s+(debits?|withdrawals?)(\s+amount)?", re.I)),
     ("credits", re.compile(r"total\s+(credits?|deposits?)(\s+amount)?", re.I)),
 ]
+CROSS_NOTE = "Check this description, it crosses a page break."
+EMPTY_NOTE = "Check this row, its description came out empty."
+# Words a bank narration usually starts with. Used only to decide which way descriptions wrap.
+START = re.compile(r"^(UPI|NEFT|IMPS|RTGS|ATM|POS|CHQ|CHEQUE|ACH|NACH|ECS|BIL|BILL|CASH|SALARY|SAL|INT|INTEREST|GST|"
+                   r"ELECTRICITY|SMS|TRF|TRANSFER|BY|TO|MB|IB|NETBANKING|DEBIT|REFUND|CHARGES?|EMI|LOAN)\b", re.I)
 ACCOUNT = re.compile(r"(?:account|a/c)\s*(?:no|number|#)\.?\s*:?\s*([xX*\d][xX*\d \-]{3,})")
 
 
@@ -51,6 +56,7 @@ class Row:
     balance: int | None         # signed paise as printed, None if no balance on the row
     page: int
     spans: list[list[float]] = field(default_factory=list)   # [page, top, bottom] per page the row is on
+    note: str = ""              # something about the words of this row the person should look at
 
 
 @dataclass
@@ -177,13 +183,13 @@ def _labels_in(doc: Doc) -> list[Found]:
     return out
 
 
-def fit_dates(doc: Doc, t: Template) -> None:
-    """Choose the date format and whether dates sit in merged cells, from the statement itself."""
+def _date_texts(doc: Doc, t: Template) -> tuple[list[str], int, bool]:
+    """The texts in the Date column under the headings, how many of them sit on lines with no money (merged date
+    cells), and whether ruled lines cross the Date column."""
     cols = t.columns
-    dcol = next((c for c in cols if c["role"] == "date"), None)
-    if dcol is None:
-        return
     texts, off_row, rules_cross = [], 0, False
+    if not any(c["role"] == "date" for c in cols):
+        return texts, off_row, rules_cross
     for p in doc.pages:
         lines = lines_of(p.words)
         h = _page_header(p, lines, t)
@@ -208,6 +214,14 @@ def fit_dates(doc: Doc, t: Template) -> None:
             texts.append(d)
             if not has_money:
                 off_row += 1
+    return texts, off_row, rules_cross
+
+
+def fit_dates(doc: Doc, t: Template) -> None:
+    """Choose the date format and whether dates sit in merged cells, from the statement itself."""
+    if not any(c["role"] == "date" for c in t.columns):
+        return
+    texts, off_row, rules_cross = _date_texts(doc, t)
     fmt, n = guess_format(texts)
     t.date_format = fmt
     t.date_fill = "cells" if (off_row >= max(1, len(texts) // 5) and rules_cross) else "previous"
@@ -225,6 +239,8 @@ def parse(doc: Doc, t: Template) -> Parsed:
     pages_with_rows: list[int] = []
     seen_header = False
     current: Row | None = None
+    pending: list[dict] = []          # description lines waiting for the line with their amounts (desc_above)
+    headerless: set[int] = set()
     fmt = t.date_format or "%d/%m/%Y"
     last_date: str | None = None
     for p in doc.pages:
@@ -236,6 +252,9 @@ def parse(doc: Doc, t: Template) -> Parsed:
             seen_header = True
         elif not seen_header:
             continue          # pages before the table (a cover page, a summary)
+        if h is None:
+            headerless.add(p.n)
+        anchor_on_page = False
         dx = _shift(h, t)
         cols = [{**c, "x0": c["x0"] + dx, "x1": c["x1"] + dx} for c in t.columns]
         roles = {c["role"] for c in cols}
@@ -286,6 +305,11 @@ def parse(doc: Doc, t: Template) -> Parsed:
                 row = Row(len(rows) + 1, d.isoformat() if d else None, d_txt, desc.strip(),
                           cell.get("reference", "").strip(), debit, credit, bal.signed if bal else None, p.n,
                           [[p.n, ln.top, ln.bottom]])
+                if t.desc_above and pending:
+                    _take_pending(row, pending, desc.strip(), cell.get("reference", "").strip(), ln, p.n, hgt,
+                                  headerless, unread)
+                    pending = []
+                anchor_on_page = True
                 if d is None and t.date_fill == "previous":
                     row.date = last_date
                 if row.date:
@@ -298,8 +322,22 @@ def parse(doc: Doc, t: Template) -> Parsed:
             # no money on this line: is it more of the row above?
             used = set(parts) - {"date"} if t.date_fill == "cells" else set(parts)
             gap = ln.top - last_bottom
-            if (current is not None and used and used <= {"description", "reference", "value_date"}
-                    and gap <= max(1.7 * hgt, hgt + 6) and not FOOTER.search(ln.text)):
+            textual = bool(used) and used <= {"description", "reference", "value_date"} and not FOOTER.search(ln.text)
+            if t.desc_above and textual:
+                if pending and pending[-1]["page"] == p.n and ln.top - pending[-1]["bottom"] > max(2.5 * hgt, hgt + 12):
+                    unread.extend({"page": x["page"], "top": x["top"], "text": x["text"], "kind": "text"}
+                                  for x in pending)
+                    pending = []
+                pending.append({"desc": desc.strip(), "ref": cell.get("reference", "").strip(), "page": p.n,
+                                "top": ln.top, "bottom": ln.bottom, "text": ln.text})
+                last_bottom = ln.bottom
+                continue
+            # the top of a page that has no headings: text before its first row most likely goes on from the
+            # last row of the page before, but that cannot be proved, so the row gets a note
+            page_top = h is None and not anchor_on_page and current is not None and current.page != p.n
+            if current is not None and textual and (gap <= max(1.7 * hgt, hgt + 6) or page_top):
+                if page_top and gap > max(1.7 * hgt, hgt + 6):
+                    current.note = CROSS_NOTE
                 if desc:
                     current.description = (current.description + " " + desc.strip()).strip()
                 if cell.get("reference"):
@@ -322,6 +360,11 @@ def parse(doc: Doc, t: Template) -> Parsed:
             pages_with_rows.append(p.n)
         if t.date_fill == "cells" and dcol is not None:
             _dates_from_cells(p, dcol, page_rows, date_tokens, fmt, notes)
+    for x in pending:
+        unread.append({"page": x["page"], "top": x["top"], "text": x["text"], "kind": "text"})
+    for r in rows:
+        if not r.description.strip():
+            r.note = EMPTY_NOTE
     if t.date_fill == "cells":
         last = None
         for r in rows:
@@ -340,6 +383,120 @@ def parse(doc: Doc, t: Template) -> Parsed:
                 break
     return Parsed(rows, found, unread, notes, len(doc.pages), pages_with_rows, doc.scanned_pages, last4,
                   t.x0, t.x1)
+
+
+def _take_pending(row: Row, pending: list[dict], desc: str, ref: str, ln: Line, page: int, hgt: float,
+                  headerless: set[int], unread: list) -> None:
+    """Description lines printed above the line with the amounts belong to that row."""
+    last = pending[-1]
+    if last["page"] == page and ln.top - last["bottom"] > max(2.5 * hgt, hgt + 12):
+        unread.extend({"page": x["page"], "top": x["top"], "text": x["text"], "kind": "text"} for x in pending)
+        return
+    row.description = " ".join([x["desc"] for x in pending if x["desc"]] + ([desc] if desc else []))
+    row.reference = "".join([x["ref"] for x in pending if x["ref"]]) + ref
+    spans: list[list[float]] = []
+    for x in pending:
+        if spans and spans[-1][0] == x["page"]:
+            spans[-1][2] = x["bottom"]
+        else:
+            spans.append([x["page"], x["top"], x["bottom"]])
+    if spans and spans[-1][0] == page:
+        spans[-1][2] = ln.bottom
+    else:
+        spans.append([page, ln.top, ln.bottom])
+    row.spans = spans
+    pages = {x["page"] for x in pending} | {page}
+    if len(pages) > 1 and (pages & headerless):
+        row.note = CROSS_NOTE
+
+
+def fit_wrap(doc: Doc, t: Template) -> bool | None:
+    """Decide whether a row's description starts above the line with its amounts (some banks print the amounts on
+    the last line of a wrapped row). Signals: text before the first row or after the last one, which neighbour a
+    description line sits closer to, and which lines start with the words narrations usually start with."""
+    seq: list[tuple] = []        # (page, kind, top, bottom, desc) for table lines in order
+    seen = False
+    for p in doc.pages:
+        if p.scanned:
+            continue
+        lines = lines_of(p.words)
+        h = _page_header(p, lines, t)
+        if h is not None:
+            seen = True
+        elif not seen:
+            continue
+        dx = _shift(h, t)
+        cols = [{**c, "x0": c["x0"] + dx, "x1": c["x1"] + dx} for c in t.columns]
+        start = h.bottom + 0.5 if h else 0.0
+        for ln in lines:
+            if ln.top < start or FOOTER.search(ln.text):
+                continue
+            parts = _assign(ln.words, cols)
+            cell = {r: _txt(parts.get(r)) for r in parts}
+            money = any(parse_amount(cell.get(r, "")) for r in ("debit", "credit", "amount"))
+            desc = cell.get("description", "")
+            used = set(parts) - {"date"} if t.date_fill == "cells" else set(parts)
+            if money:
+                seq.append((p.n, "row", ln.top, ln.bottom, desc))
+            elif _special(desc) or _special(ln.text):
+                seq.append((p.n, "special", ln.top, ln.bottom, desc))
+            elif used and used <= {"description", "reference", "value_date"}:
+                seq.append((p.n, "text", ln.top, ln.bottom, desc))
+    texts = [i for i, x in enumerate(seq) if x[1] == "text"]
+    if not texts:
+        t.desc_above = False
+        return None
+    rows = [i for i, x in enumerate(seq) if x[1] == "row"]
+    above = below = 0
+    if rows:
+        if any(i < rows[0] for i in texts):
+            above += 3
+        if any(i > rows[-1] and seq[i][0] == seq[rows[-1]][0] for i in texts):
+            below += 3
+    for i in texts:
+        pg, _, top, bot, desc = seq[i]
+        if START.search(desc.strip()):
+            above += 1
+        if 0 < i < len(seq) - 1 and seq[i - 1][0] == pg == seq[i + 1][0]:
+            ga, gb = top - seq[i - 1][3], seq[i + 1][2] - bot
+            if gb + 1 < ga:
+                above += 1
+            elif ga + 1 < gb:
+                below += 1
+    for i in rows:
+        if i > 0 and seq[i - 1][1] == "text" and START.search(seq[i][4].strip()):
+            below += 1
+    t.desc_above = above > below
+    if abs(above - below) >= 3:
+        return t.desc_above
+    t.notes.append("I could not tell for sure whether each row's description starts above the line with its "
+                   "amounts or on it. Check the switch 'The description starts above the line with the amounts' "
+                   "against the page.")
+    return None
+
+
+def wrap_seen(doc: Doc, t: Template) -> bool | None:
+    """What the rules see on this statement: True when descriptions clearly start above the amounts, False when
+    they clearly start on the line with the amounts, None when it is not clear."""
+    import copy
+    probe = copy.deepcopy(t)
+    probe.notes = []
+    return fit_wrap(doc, probe)
+
+
+def fits(doc: Doc, t: Template) -> bool:
+    """Does a saved layout suit this statement? Most of its Date column must read with the saved date format, and
+    where both this statement and the one the layout was approved on clearly show which way descriptions wrap,
+    they must agree. The person's own choices in the layout are kept: this compares statements, not guesses."""
+    texts, _, _ = _date_texts(doc, t)
+    if texts and t.date_format:
+        n = sum(1 for x in texts if parse_date(x, t.date_format))
+        if n < 0.8 * len(texts):
+            return False
+    if t.wrap_seen is None:
+        return True
+    sure = wrap_seen(doc, t)
+    return sure is None or sure == t.wrap_seen
 
 
 def _dates_from_cells(p: Page, dcol: dict, page_rows: list, tokens: list, fmt: str, notes: list) -> None:

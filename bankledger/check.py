@@ -14,6 +14,13 @@ from .amounts import indian
 from .parse import Found, Parsed
 
 
+def _at(r) -> tuple[int, float]:
+    """Where a row's amounts are: the first part of the row on the page that has its amounts (a row whose
+    description starts on the page before has its amounts on the later page)."""
+    sp = next((x for x in r.spans if x[0] == r.page), None)
+    return _pos(r.page, sp[1] if sp else (r.spans[0][1] if r.spans else 0.0))
+
+
 def _pos(page: int, top: float) -> tuple[int, float]:
     return (page, top)
 
@@ -37,8 +44,8 @@ def prove(p: Parsed, prev_closing: int | None = None, prev_label: str = "", expe
                 "closing_computed": None, "credits": 0, "debits": 0, "n_credits": 0, "n_debits": 0,
                 "rows_ok": 0, "rows_failed": 0, "rows_unchecked": 0}
 
-    first = _pos(rows[0].page, rows[0].spans[0][1])
-    last = _pos(rows[-1].page, rows[-1].spans[0][1])
+    first = _at(rows[0])
+    last = _at(rows[-1])
 
     # opening balance
     opens = [f for f in p.found if (f.kind == "opening" and f.where == "summary") or
@@ -164,7 +171,7 @@ def prove(p: Parsed, prev_closing: int | None = None, prev_label: str = "", expe
     carries = [f for f in p.found if f.where == "table" and f.kind in ("carry", "open") and _pos(f.page, f.top) > first]
     bad = []
     for f in carries:
-        before = [r for r in rows if _pos(r.page, r.spans[0][1]) < _pos(f.page, f.top)]
+        before = [r for r in rows if _at(r) < _pos(f.page, f.top)]
         if before and before[-1].balance is not None and before[-1].balance != f.value:
             bad.append(f"page {f.page}: {indian(f.value)} against {indian(before[-1].balance)}")
     if carries:
@@ -190,12 +197,24 @@ def prove(p: Parsed, prev_closing: int | None = None, prev_label: str = "", expe
                              "; ".join(f"page {u['page']}: {u['text'][:70]}" for u in money_lines[:4]),
                              lines=money_lines))
     if text_lines:
-        checks.append(_check("text_first", "Descriptions start on the row's own line", "warn",
-                             f"Description text comes before the first row ({text_lines[0]['text'][:60]}). This bank may "
-                             "print the amounts on the LAST line of each row. Version 0.1 joins the lines under a row "
-                             "to that row, so descriptions may sit one row off. Amounts and balances are still "
-                             "checked. Compare a few descriptions with the PDF before you use them.",
+        checks.append(_check("text_first", "Every line of text belongs to a row", "warn",
+                             f"{len(text_lines)} line(s) of description text were not joined to any row "
+                             f"(page {text_lines[0]['page']}: {text_lines[0]['text'][:60]}). If this bank prints "
+                             "the amounts on the last line of each row, or on the first, the switch 'The description "
+                             "starts above the line with the amounts' in the layout may be the wrong way round. "
+                             "Amounts and balances are still checked. Compare a few descriptions with the PDF.",
                              lines=text_lines))
+    noted = [r for r in rows if r.note]
+    if noted:
+        groups: dict[str, list[int]] = {}
+        for r in noted:
+            groups.setdefault(r.note, []).append(r.n)
+        parts = []
+        for note, ns in groups.items():
+            shown = ", ".join(map(str, ns[:8])) + (" and more" if len(ns) > 8 else "")
+            parts.append(f"{'Rows' if len(ns) > 1 else 'Row'} {shown}: {note[0].lower() + note[1:]}")
+        checks.append(_check("descriptions", "Descriptions to look over", "warn", " ".join(parts),
+                             rows=[r.n for r in noted]))
     no_date = [r.n for r in rows if not r.date]
     if no_date:
         checks.append(_check("dates", "Every row has a date", "fail",

@@ -234,13 +234,14 @@ class Store:
             return {"status": "no_table", "file": src.name,
                     "message": "I could not find the column headings (Date, Balance and so on) in this PDF. Version "
                                "0.1 needs a statement table with a Date column and a Balance column on each page."}
+        from .parse import fits
         prints = {h.fingerprint for h in hs.values()}
         known = None
         mine = self.template(a.get("template") or "")
-        if mine and mine.fingerprint in prints:
+        if mine and mine.fingerprint in prints and fits(doc, mine):
             known = mine
-        else:
-            known = next((t for t in self.templates() if t.fingerprint in prints and t.approved), None)
+        elif not mine:
+            known = next((t for t in self.templates() if t.fingerprint in prints and t.approved and fits(doc, t)), None)
         if known:
             return self.finish(job, known, how="known")
         return {"status": "setup", "job": job, "file": src.name,
@@ -300,7 +301,8 @@ class Store:
         pr = prove(p)
         rows = [{**_row(r), "status": s["status"]} for r, s in zip(p.rows[:limit], pr["rows"][:limit])]
         return {"problems": [], "rows": rows, "count": len(p.rows), "proof": _short_proof(pr),
-                "date_format": t.date_format, "date_fill": t.date_fill}
+                "date_format": t.date_format, "date_fill": t.date_fill, "desc_above": t.desc_above,
+                "notes_rows": sum(1 for r in p.rows if r.note)}
 
     def confirm(self, job: str, tdict: dict, name: str = "") -> dict:
         doc, info = self.job_doc(job)
@@ -316,6 +318,8 @@ class Store:
         hs = headers_of(doc)
         h = hs[min(hs)]
         t.fingerprint, t.labels, t.label_cx = h.fingerprint, h.labels, [c.cx for c in h.cells]
+        from .parse import wrap_seen
+        t.wrap_seen = wrap_seen(doc, t)
         a = self.account(info["account"])
         t.name = (name or "").strip() or f"{a.get('bank') or a['name']} layout"
         t.id = slugify(t.name)
@@ -443,13 +447,30 @@ class Store:
         if not 1 <= int(n) <= len(rows):
             raise AppError("No such row.", 404)
         r = rows[int(n) - 1]
-        page, top, bottom = r["spans"][0]
         x0, x1 = data["parsed"]["table_x0"], data["parsed"]["table_x1"]
         out.parent.mkdir(exist_ok=True)
         scale = json.loads((d / "pages" / "scale.json").read_text())["scale"] if (d / "pages" / "scale.json").exists() \
             else 2.0
-        return R.crop(d / "pages" / f"page-{int(page)}.png", (x0 - 6, top - 16, x1 + 6, bottom + 16), out, scale,
-                      mark=(top - 3, bottom + 3))
+        parts = []
+        for k, (page, top, bottom) in enumerate(r["spans"]):
+            part = out.with_name(f"row-{int(n)}-part{k}.png") if len(r["spans"]) > 1 else out
+            parts.append(R.crop(d / "pages" / f"page-{int(page)}.png", (x0 - 6, top - 16, x1 + 6, bottom + 16), part,
+                                scale, mark=(top - 3, bottom + 3)))
+        if len(parts) > 1:      # a row that crosses a page break: its parts one under the other
+            from PIL import Image
+            ims = [Image.open(x).convert("RGB") for x in parts]
+            gap = 10
+            sheet = Image.new("RGB", (max(i.width for i in ims), sum(i.height for i in ims) + gap * (len(ims) - 1)),
+                              (20, 33, 61))
+            y = 0
+            for im in ims:
+                sheet.paste(im, (0, y))
+                y += im.height + gap
+            sheet.save(out, optimize=True)
+            for im, x in zip(ims, parts):
+                im.close()
+                x.unlink()
+        return out
 
     def export(self, slug: str, sid: str, kind: str, with_failures: bool = False, ledger: str | None = None,
                other_ledger: str | None = None, company: str | None = None) -> dict:
@@ -526,7 +547,8 @@ def _locked(p: Path) -> bool:
 
 def _row(r) -> dict:
     d = r if isinstance(r, dict) else r.__dict__
-    return {k: d[k] for k in ("n", "date", "description", "reference", "debit", "credit", "balance", "page")}
+    return {**{k: d[k] for k in ("n", "date", "description", "reference", "debit", "credit", "balance", "page")},
+            "note": d.get("note", "")}
 
 
 def _short_proof(pr: dict) -> dict:
