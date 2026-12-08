@@ -8,18 +8,18 @@ All statements here are invented by the sample maker in this tool. No real bank 
 
 | File | Layout | Pages | Rows (known) | Rows read | Rows exactly right | Result | Planted bad row caught | Seconds per page |
 |---|---|---|---|---|---|---|---|---|
-| peacock_2026-10.pdf | peacock | 3 | 65 | 65 | 65 | ties | none planted | 0.087 |
-| peacock_2026-11.pdf | peacock | 3 | 59 | 59 | 59 | ties | none planted | 0.05 |
-| monsoon_2026-10_locked.pdf | monsoon | 2 | 47 | 47 | 47 | ties | none planted | 0.051 |
-| neem_2026-10.pdf | neem | 2 | 53 | 53 | 53 | fails | yes, row 24 | 0.058 |
-| kite_2026-10.pdf | kite | 3 | 51 | 51 | 51 | ties | none planted | 0.061 |
-| lotus_2026-10.pdf | lotus | 2 | 49 | 49 | 49 | ties | none planted | 0.054 |
+| peacock_2026-10.pdf | peacock | 3 | 65 | 65 | 65 | ties | none planted | 0.092 |
+| peacock_2026-11.pdf | peacock | 3 | 59 | 59 | 59 | ties | none planted | 0.062 |
+| monsoon_2026-10_locked.pdf | monsoon | 2 | 47 | 47 | 47 | ties | none planted | 0.069 |
+| neem_2026-10.pdf | neem | 2 | 53 | 53 | 53 | fails | yes, row 24 | 0.081 |
+| kite_2026-10.pdf | kite | 3 | 51 | 51 | 51 | ties | none planted | 0.086 |
+| lotus_2026-10.pdf | lotus | 2 | 49 | 49 | 49 | ties | none planted | 0.065 |
 
-Total: 324 of 324 rows exactly right (date, description, reference, debit, credit, balance). 5 of 6 statements tie out; 1 has a planted wrong balance. Results right: 6 of 6. Planted bad rows caught: 1 of 1. Rows flagged that were not planted: 0. Rows that cross a page break: 4 of 4 exactly right. Rows with a note to look over: 0. 0.061 seconds per page (reading the PDF, finding the layout, rows and the check; pictures of the pages are not included).
+Total: 324 of 324 rows exactly right (date, description, reference, debit, credit, balance). 5 of 6 statements tie out; 1 has a planted wrong balance. Results right: 6 of 6. Planted bad rows caught: 1 of 1. Rows flagged that were not planted: 0. Rows that cross a page break: 4 of 4 exactly right. Rows with a note to look over: 0. 0.077 seconds per page (reading the PDF, finding the layout, rows and the check; pictures of the pages are not included).
 
 The lotus statement prints the date and amounts on the last line of each row. The rules set 'the description starts above the line with the amounts' on by themselves. Its first row fits on one line, so there is no text before the first row to give the layout away.
 
-Through the app's own steps, which also draw a picture of every page: 0.274 seconds per page (15 pages in 4.11 s).
+Through the app's own steps, which also draw a picture of every page: 0.275 seconds per page (15 pages in 4.13 s).
 
 Locked file: with no password the tool asked for the password; with a wrong one it said the password is wrong.
 
@@ -31,12 +31,12 @@ Scanned copy scanned_peacock_2026-10.pdf: 3 pages, all without text: True. The a
 
 | Layout | Statements | Rows (known) | Rows exactly right | Result right | Planted caught | Rows flagged that were fine | Rows across a page break | Rows with a note | Seconds per page |
 |---|---|---|---|---|---|---|---|---|---|
-| kite | 25 | 1222 | 1222 | 25 | 9 of 9 | 0 | 12 of 12 exactly right | 0 | 0.057 |
-| lotus | 25 | 1332 | 1332 | 25 | 11 of 11 | 0 | 19 of 19 exactly right | 0 | 0.055 |
-| monsoon | 25 | 1422 | 1422 | 25 | 4 of 4 | 0 | 14 of 14 exactly right | 0 | 0.062 |
-| neem | 25 | 1392 | 1392 | 25 | 10 of 10 | 0 | 9 of 9 exactly right | 0 | 0.056 |
-| peacock | 25 | 1280 | 1280 | 25 | 4 of 4 | 0 | 20 of 20 exactly right | 0 | 0.064 |
-| all | 125 | 6648 | 6648 | 125 | 38 of 38 | 0 | 74 of 74 exactly right | 0 | 0.059 |
+| kite | 25 | 1222 | 1222 | 25 | 9 of 9 | 0 | 12 of 12 exactly right | 0 | 0.065 |
+| lotus | 25 | 1332 | 1332 | 25 | 11 of 11 | 0 | 19 of 19 exactly right | 0 | 0.071 |
+| monsoon | 25 | 1422 | 1422 | 25 | 4 of 4 | 0 | 14 of 14 exactly right | 0 | 0.074 |
+| neem | 25 | 1392 | 1392 | 25 | 10 of 10 | 0 | 9 of 9 exactly right | 0 | 0.068 |
+| peacock | 25 | 1280 | 1280 | 25 | 4 of 4 | 0 | 20 of 20 exactly right | 0 | 0.074 |
+| all | 125 | 6648 | 6648 | 125 | 38 of 38 | 0 | 74 of 74 exactly right | 0 | 0.071 |
 
 These are made by the same sample maker the reader was built against, so they test the rules on new rows and page breaks, not on layouts the tool has never seen.
 
