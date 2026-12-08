@@ -323,7 +323,7 @@ async def record(out: Path, url: str, store: Store, facts: dict, term_html: Path
         await hu.to("#prev .bigline", 600, dx=0.3)
         await hu.wait(1200)
         await still("02a_columns_found")
-        prop = await page.evaluate("fetch('/api/' + location.hash.split('/').slice(3,5).join('/')).then(r => r.json())")
+        prop = await page.evaluate("fetch('/api/jobs/' + location.hash.split('/')[4]).then(r => r.json())")
         # drag the Withdrawal / Deposit edge onto the withdrawal numbers: the proof breaks; drag it back
         pb = await page.locator("#pb").bounding_box()
         ex = (await page.locator(".edge").nth(4).bounding_box())["x"] + 7
