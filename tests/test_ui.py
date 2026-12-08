@@ -18,7 +18,7 @@ def page(tmp_path):
     except Exception as e:  # noqa: BLE001
         srv.shutdown()
         pytest.skip(f"no headless browser here: {e}")
-    pg = browser.new_page(viewport={"width": 1080, "height": 1400})
+    pg = browser.new_page(viewport={"width": 1080, "height": 1400}, bypass_csp=True)
     errors = []
     pg.on("pageerror", lambda e: errors.append(str(e)))
     yield pg, url, store, errors
@@ -108,4 +108,35 @@ def test_whole_job_in_the_browser(page, samples):
     pg.goto(url)
     pg.wait_for_selector(".acct")
     assert pg.locator(".acct").count() == 3
+    assert errors == []
+
+
+def test_description_switch_and_notes(page, samples, tmp_path):
+    pg, url, store, errors = page
+    add_account(pg, url, "Green Chilli Caterers", "Lotus Pond Sample Bank")
+    pg.set_input_files("#dz input", str(samples / "lotus_2026-10.pdf"))
+    pg.wait_for_selector("#prev .verdict.ties")
+    assert pg.is_checked("#dabove")                      # set by itself for this bank
+    first = pg.inner_text("#prev table tr:nth-child(3) td:nth-child(2)")
+    pg.click("label:has(#dabove)")
+    pg.wait_for_function(f"!document.querySelector('#prev').innerText.includes({first!r})")
+    pg.click("label:has(#dabove)")
+    pg.wait_for_function(f"document.querySelector('#prev').innerText.includes({first!r})")
+    pg.click("#ok")
+    pg.wait_for_selector(".rowh .verdict.ties")
+    assert "does not check descriptions" in pg.inner_text(".proof")
+
+    # headings on the first page only: the row that crosses a page carries a visible note
+    pytest.importorskip("reportlab")
+    from bankledger.samples.generate import variant
+    tr = next(t for t in (variant("heron", seed, tmp_path, plant_rate=0) for seed in range(700, 720))
+              if t["split_rows"] >= 1)
+    add_account(pg, url, "Heron test", "Heron Sample Bank")
+    pg.set_input_files("#dz input", str(tmp_path / tr["file"]))
+    pg.wait_for_selector("#prev .verdict")
+    pg.click("#ok")
+    pg.wait_for_selector(".rowh .verdict.ties")
+    pg.click(".tab[data-f=note]")
+    pg.wait_for_selector(".rnote")
+    assert "crosses a page break" in pg.inner_text("#rows")
     assert errors == []

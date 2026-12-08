@@ -192,3 +192,6 @@ a.btn{text-decoration:none}
 .bigline b{font-family:"Big Shoulders Display",sans-serif;font-size:24px;font-weight:900;color:var(--green)}
 .samplefiles td code{font-size:13px;background:var(--paper);padding:1px 6px;border-radius:4px}
 @media (max-width:900px){.setup{grid-template-columns:1fr}.proof .eq{grid-template-columns:1fr 1fr}.form{grid-template-columns:1fr}.local{display:none}}
+.rnote{font-size:12px;font-weight:700;color:var(--ink);background:var(--mintwash);border-left:3px solid var(--ink);display:table;padding:1px 7px;margin-top:3px}
+.rows tr.fail .rnote{color:var(--ink)}
+.ck.look{border:1.5px solid var(--ink);background:var(--sheet);color:var(--ink)}

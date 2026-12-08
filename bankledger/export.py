@@ -25,12 +25,15 @@ class Blocked(Exception):
     """Export refused because the statement does not tie out."""
 
 
-def status_text(st: dict) -> str:
+def status_text(st: dict, row: dict | None = None) -> str:
+    note = (row or {}).get("note") or ""
     if st["status"] == "ok":
-        return "ok"
-    if st["status"] == "unchecked":
-        return "not checked: " + (st.get("reason") or "")
-    return "FAILS: " + (st.get("reason") or "")
+        out = "ok"
+    elif st["status"] == "unchecked":
+        out = "not checked: " + (st.get("reason") or "")
+    else:
+        out = "FAILS: " + (st.get("reason") or "")
+    return out + (f"; {note}" if note else "")
 
 
 def _guard(s: dict, with_failures: bool) -> None:
@@ -58,7 +61,7 @@ def write_csv(s: dict, out: Path, with_failures: bool = False) -> Path:
         w.writerow(COLUMNS)
         for r, st in _rows(s):
             w.writerow([r["date"] or "", r["description"], r["reference"], plain(r["debit"]) if r["debit"] else "",
-                        plain(r["credit"]) if r["credit"] else "", plain(r["balance"]), r["page"], status_text(st)])
+                        plain(r["credit"]) if r["credit"] else "", plain(r["balance"]), r["page"], status_text(st, r)])
     return out
 
 
@@ -81,7 +84,7 @@ def write_xlsx(s: dict, out: Path, with_failures: bool = False) -> Path:
         d = date.fromisoformat(r["date"]) if r["date"] else None
         ws.append([d, r["description"], r["reference"], r["debit"] / 100 if r["debit"] else None,
                    r["credit"] / 100 if r["credit"] else None,
-                   r["balance"] / 100 if r["balance"] is not None else None, r["page"], status_text(st)])
+                   r["balance"] / 100 if r["balance"] is not None else None, r["page"], status_text(st, r)])
         row = ws.max_row
         ws.cell(row, 1).number_format = "DD-MM-YYYY"
         for col in (4, 5, 6):
@@ -125,6 +128,8 @@ def check_lines(s: dict) -> list[list]:
         [f"Debits ({p['n_debits']} rows)", indian(p["debits"]), ""],
         ["Worked out closing", indian(p["closing_computed"]), "Opening + credits - debits"],
         ["Printed closing", indian(p["closing_printed"], "not printed"), p.get("closing_source", "")],
+        ["Descriptions", "not proved", "The proof checks the money. It does not check descriptions: look them over "
+                                       "the first time you use a bank."],
         [],
         ["Check", "Result", "Detail"],
     ]
@@ -238,7 +243,8 @@ tr.fail td{background:#E6E9EF;font-weight:700}
                          ("= Worked out closing", indian(p["closing_computed"]), ""),
                          ("Printed closing", indian(p["closing_printed"], "not printed"), p.get("closing_source", ""))]:
         h.append(f"<tr><td>{esc(k)}</td><td class='n'>{esc(val)}</td><td class='small'>{esc(note)}</td></tr>")
-    h.append("</table><h2>Checks</h2><table><tr><th>Check</th><th>Result</th><th>Detail</th></tr>")
+    h.append("</table><p class='small'>The proof checks the money. It does not check descriptions: look them over "
+             "the first time you use a bank.</p><h2>Checks</h2><table><tr><th>Check</th><th>Result</th><th>Detail</th></tr>")
     words = {"ok": "agrees", "fail": "FAILS", "missing": "not printed", "warn": "look at this"}
     for c in p["checks"]:
         h.append(f"<tr class='{'fail' if c['status'] == 'fail' else ''}'><td>{esc(c['title'])}</td>"
@@ -258,7 +264,8 @@ tr.fail td{background:#E6E9EF;font-weight:700}
                  f"<td class='n'>{indian(r['debit']) if r['debit'] else ''}</td>"
                  f"<td class='n'>{indian(r['credit']) if r['credit'] else ''}</td>"
                  f"<td class='n'>{indian(r['balance'])}</td><td>{r['page']}</td>"
-                 f"<td>{'ok' if st['status'] == 'ok' else ('FAILS' if st['status'] == 'fail' else 'not checked')}</td></tr>")
+                 f"<td>{'ok' if st['status'] == 'ok' else ('FAILS' if st['status'] == 'fail' else 'not checked')}"
+                 f"{('<br>' + esc(r['note'])) if r.get('note') else ''}</td></tr>")
     h.append(f"</table><p class='small'>Made by bank-statement-ledger {__version__} on {esc(s['read_at'][:16])}. "
              f"Read on this computer; nothing was sent anywhere. SHA-256 of the statement file: {s['sha256']}</p>")
     h.append("</main></body></html>")

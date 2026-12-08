@@ -104,7 +104,7 @@ async function samplesPage() {
     <td>${f.scanned ? "Scanned copy (pictures only)" : `${f.pages} pages, ${f.rows} rows`}</td>
     <td>${f.password ? `Password <code>${esc(f.password)}</code>` : ""}${f.planted.length ? `Row ${f.planted.join(", ")} has a wrong printed balance, planted on purpose` : ""}${f.scanned ? "Shows the message for scanned PDFs" : ""}</td></tr>`).join("");
   setMain(`<div class="crumbs"><a href="#/">Accounts</a></div><div class="rowh"><h1>Sample statements</h1><a class="btn" href="#/new">Add a bank account</a></div>
-    <p class="sub">Invented statements from four invented banks, in four different layouts. Every page says SAMPLE DATA. They are in this folder on your computer:<br><code>${esc(s.folder)}</code></p>
+    <p class="sub">Invented statements from five invented banks, in five different layouts. Every page says SAMPLE DATA. They are in this folder on your computer:<br><code>${esc(s.folder)}</code></p>
     <table class="hist samplefiles"><tr><th>File</th><th>Bank</th><th>Account holder</th><th>Size</th><th>Note</th></tr>${rows}</table>
     <div class="msg note">To try the whole job: <b>Add a bank account</b> (for example "Tamarind Lane current account", bank "Peacock Sample Bank", ending 4471), then drop <code>peacock_2026-10.pdf</code> on it. Each account page also has buttons that read the sample files for its bank.</div>`);
 }
@@ -259,6 +259,8 @@ async function setupPage(slug, job) {
         <table class="cols" id="cols"></table>
         <div class="f" style="margin-top:10px"><label for="dfmt">Dates look like</label><select id="dfmt">${fmtOpts}</select></div>
         <label class="sw"><input type="checkbox" class="switch" id="dfill"> Dates are in merged cells (one date for several rows)</label>
+        <label class="sw"><input type="checkbox" class="switch" id="dabove"> The description starts above the line with the amounts</label>
+        <p class="sub" style="margin:-4px 0 10px 52px">Some banks print the date and amounts on the last line of each row. Set by itself from this statement; flip it if the descriptions on the right sit one row off.</p>
         <div class="f"><label for="lname">Name of this layout</label><input id="lname" value="${esc((a.bank || a.name) + " layout")}"></div>
       </div>
       <div><div class="prev" id="prev"><span class="spin"></span> Reading</div>
@@ -268,6 +270,7 @@ async function setupPage(slug, job) {
     </div>`);
   $("#dfmt").value = T.date_format || "%d/%m/%Y";
   $("#dfill").checked = T.date_fill === "cells";
+  $("#dabove").checked = !!T.desc_above;
   const img = $("#pimg"), pi = $("#pi"), pb = $("#pb");
   const margin = 14;
   let S = 1, X0 = 0;
@@ -344,8 +347,8 @@ async function setupPage(slug, job) {
     draw(); drawCols(); later();
   };
   $("#addcol").onclick = () => { adding = !adding; pi.classList.toggle("adding", adding); $("#addcol").textContent = adding ? "Click on the page where the new column edge goes" : "Split a column"; };
-  $("#dfmt").onchange = later; $("#dfill").onchange = later;
-  function current() { return {...T, date_format: $("#dfmt").value, date_fill: $("#dfill").checked ? "cells" : "previous"}; }
+  $("#dfmt").onchange = later; $("#dfill").onchange = later; $("#dabove").onchange = later;
+  function current() { return {...T, date_format: $("#dfmt").value, date_fill: $("#dfill").checked ? "cells" : "previous", desc_above: $("#dabove").checked}; }
   function later() { clearTimeout(timer); timer = setTimeout(preview, 250); }
   async function preview() {
     try { showPrev(await api(`jobs/${job}/preview`, {template: current()})); }
@@ -358,8 +361,10 @@ async function setupPage(slug, job) {
     $("#prev").innerHTML = `<p class="bigline"><b>${r.count}</b> rows read. <span class="verdict ${p.verdict}" style="font-size:20px;padding:1px 10px">${esc(VERDICT[p.verdict])}</span></p>
       <p class="sub" style="margin:0 0 8px">Running balance agrees on ${p.rows_ok} of ${r.count} rows. Opening ${money(p.opening)} + credits ${money(p.credits)} - debits ${money(p.debits)} = ${money(p.closing_computed)}; printed closing ${money(p.closing_printed) || "not found"}.</p>
       ${fail.length ? `<div class="msg bad">${fail.map((c) => `<b>${esc(c.title)}:</b> ${esc(c.detail)}`).join("<br>")}</div>` : ""}
+      ${r.notes_rows ? `<div class="msg note"><b>${r.notes_rows} row${r.notes_rows > 1 ? "s have" : " has"} a note about the description.</b> They are marked after you save.</div>` : ""}
+      <p class="sub" style="margin:0 0 6px">The proof checks the money, not the words. Read a few descriptions against the page.</p>
       <table><tr><th>Date</th><th>Description</th><th>Debit</th><th>Credit</th><th>Balance</th></tr>
-      ${r.rows.map((x) => `<tr class="${x.status === "fail" ? "fail" : ""}"><td class="d">${esc(dmy(x.date))}</td><td>${esc(x.description)}</td><td class="n">${x.debit ? money(x.debit) : ""}</td><td class="n">${x.credit ? money(x.credit) : ""}</td><td class="n">${money(x.balance)}</td></tr>`).join("")}</table>
+      ${r.rows.map((x) => `<tr class="${x.status === "fail" ? "fail" : ""}"><td class="d">${esc(dmy(x.date))}</td><td>${esc(x.description)}${x.note ? `<div class="rnote">${esc(x.note)}</div>` : ""}</td><td class="n">${x.debit ? money(x.debit) : ""}</td><td class="n">${x.credit ? money(x.credit) : ""}</td><td class="n">${money(x.balance)}</td></tr>`).join("")}</table>
       <p class="sub" style="margin:6px 0 0">First ${r.rows.length} of ${r.count} rows.</p>`;
   }
   $("#ok").onclick = async () => {
@@ -386,6 +391,7 @@ async function statementPage(slug, sid) {
   const p = s.proof, v = p.verdict;
   const failing = p.rows.filter((r) => r.status === "fail");
   const byN = Object.fromEntries(s.rows.map((r) => [r.n, r]));
+  const noted = s.rows.filter((r) => r.note);
   let filter = failing.length ? "fail" : "all";
   const eqBad = p.closing_printed !== null && p.closing_computed !== p.closing_printed;
   setMain(`<div class="crumbs"><a href="#/">Accounts</a> / <a href="#/a/${slug}">${esc(s.account.name)}</a></div>
@@ -398,6 +404,7 @@ async function statementPage(slug, sid) {
         <div><span>- Debits (${p.n_debits} rows)</span><b>${money(p.debits)}</b></div>
         <div class="res ${eqBad ? "bad" : ""}"><span>= Worked out closing</span><b>${money(p.closing_computed)}</b></div>
         <div><span>Printed closing</span><b>${p.closing_printed === null ? "not printed" : money(p.closing_printed)}</b></div></div>
+      <p class="sub" style="margin:0 0 8px">The proof checks the money. It does not check descriptions: look them over the first time you use a bank.</p>
       <ul class="checklist">${p.checks.map((c) => `<li><span class="mk ${c.status}">${MARK[c.status] || c.status}</span><span><b>${esc(c.title)}</b>${esc(c.detail)}</span></li>`).join("")}</ul>
     </div>
     ${failing.length ? `<h2>Rows that fail (${failing.length})</h2>${failing.map((f) => { const r = byN[f.n]; return `<div class="failcard"><h3>Row ${r.n}, page ${r.page}, ${esc(dmy(r.date))}: ${esc(r.description)}</h3>
@@ -408,17 +415,18 @@ async function statementPage(slug, sid) {
   drawTabs(); drawRows(); drawExport();
   function drawTabs() {
     $("#tabs").innerHTML = `<button class="tab ${filter === "all" ? "on" : ""}" data-f="all">All rows (${s.rows.length})</button>
-      <button class="tab ${filter === "fail" ? "on" : ""}" data-f="fail">Rows that fail (${failing.length})</button><span class="sub">Click a row to see it on the page.</span>`;
+      <button class="tab ${filter === "fail" ? "on" : ""}" data-f="fail">Rows that fail (${failing.length})</button>
+      ${noted.length ? `<button class="tab ${filter === "note" ? "on" : ""}" data-f="note">Descriptions to look over (${noted.length})</button>` : ""}<span class="sub">Click a row to see it on the page.</span>`;
     $$("#tabs .tab").forEach((t) => t.onclick = () => { filter = t.dataset.f; drawTabs(); drawRows(); });
   }
   function drawRows() {
     const st = Object.fromEntries(p.rows.map((r) => [r.n, r]));
-    const list = s.rows.filter((r) => filter === "all" || st[r.n].status === "fail");
+    const list = s.rows.filter((r) => filter === "all" || (filter === "note" ? !!r.note : st[r.n].status === "fail"));
     $("#rows").innerHTML = `<tr><th>#</th><th>Date</th><th>Description</th><th>Reference</th><th class="num">Debit</th><th class="num">Credit</th><th class="num">Balance</th><th>Page</th><th>Check</th></tr>` +
-      list.map((r) => { const x = st[r.n]; return `<tr class="${x.status === "fail" ? "fail" : ""}" data-n="${r.n}"><td>${r.n}</td><td style="white-space:nowrap">${esc(dmy(r.date))}</td><td>${esc(r.description)}</td><td>${esc(r.reference)}</td>
+      list.map((r) => { const x = st[r.n]; return `<tr class="${x.status === "fail" ? "fail" : ""}" data-n="${r.n}"><td>${r.n}</td><td style="white-space:nowrap">${esc(dmy(r.date))}</td><td>${esc(r.description)}${r.note ? `<div class="rnote">${esc(r.note)}</div>` : ""}</td><td>${esc(r.reference)}</td>
         <td class="n">${r.debit ? money(r.debit) : ""}</td><td class="n">${r.credit ? money(r.credit) : ""}</td><td class="n">${money(r.balance)}</td><td>${r.page}</td>
-        <td><span class="ck ${x.status}">${x.status === "ok" ? "agrees" : (x.status === "fail" ? "fails" : "not checked")}</span></td></tr>`; }).join("") +
-      (list.length ? "" : `<tr><td colspan="9" class="sub">No rows fail.</td></tr>`);
+        <td><span class="ck ${x.status}">${x.status === "ok" ? "agrees" : (x.status === "fail" ? "fails" : "not checked")}</span>${r.note ? ' <span class="ck look">look</span>' : ""}</td></tr>`; }).join("") +
+      (list.length ? "" : `<tr><td colspan="9" class="sub">No rows here.</td></tr>`);
     $$("#rows tr[data-n]").forEach((tr) => tr.onclick = () => {
       const nx = tr.nextElementSibling;
       if (nx && nx.classList.contains("cropline")) { nx.remove(); return; }

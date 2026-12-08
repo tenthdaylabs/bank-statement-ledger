@@ -78,3 +78,37 @@ def test_report_has_crop(stmts, tmp_path):
     p = write_report(s, tmp_path / "r.html", st.statement_dir(slug, s["id"]) / "crops")
     h = p.read_text()
     assert "Does not tie out" in h and "data:image/png;base64," in h and "Row 24" in h
+
+
+def test_notes_in_status():
+    from bankledger.export import status_text
+    assert status_text({"status": "ok"}, {"note": "Check this row, its description came out empty."}) == \
+        "ok; Check this row, its description came out empty."
+    assert status_text({"status": "ok"}, {"note": ""}) == "ok"
+
+
+def test_page_break_note_in_exports_and_picture(tmp_path):
+    """Headings on the first page only: the row that crosses the page break says so in the check status column of
+    the CSV and Excel files, and its picture shows both parts of the row."""
+    pytest.importorskip("reportlab")
+    from PIL import Image
+
+    from bankledger.parse import CROSS_NOTE
+    from bankledger.samples.generate import variant
+    tr = next(t for t in (variant("heron", seed, tmp_path, plant_rate=0) for seed in range(700, 720))
+              if t["split_rows"] >= 1)
+    st = Store(tmp_path / "data")
+    slug = st.create_account("Heron", "Heron Sample Bank")["slug"]
+    tok = st.save_upload(tr["file"], (tmp_path / tr["file"]).read_bytes())["token"]
+    r = st.read(slug, tok)
+    s = st.confirm(r["job"], st.proposal(r["job"])["template"])["statement"]
+    noted = [x for x in s["rows"] if x.get("note")]
+    assert noted and all(x["note"] == CROSS_NOTE for x in noted)
+    with open(write_csv(s, tmp_path / "x.csv"), newline="", encoding="utf-8-sig") as f:
+        rows = list(csv.reader(f))[1:]
+    assert rows[noted[0]["n"] - 1][7] == "ok; " + CROSS_NOTE
+    ws = openpyxl.load_workbook(write_xlsx(s, tmp_path / "x.xlsx"))["Ledger"]
+    assert ws.cell(noted[0]["n"] + 1, 8).value == "ok; " + CROSS_NOTE
+    one = next(x for x in s["rows"] if not x.get("note"))
+    with Image.open(st.row_crop(slug, s["id"], noted[0]["n"])) as a, Image.open(st.row_crop(slug, s["id"], one["n"])) as b:
+        assert a.height > b.height + 40
