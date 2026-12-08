@@ -39,8 +39,15 @@ def test_amounts_on_last_line_is_warned(tmp_path):
     assert any(c["key"] == "text_first" for c in pr["checks"])
 
 
-def test_bundled_samples_are_reproducible(tmp_path, samples):
+def test_bundled_samples_are_reproducible(tmp_path, samples, truth):
+    """The shipped samples are what the sample maker makes: the same words in the same places on every page.
+    (Bytes differ between reportlab versions, so words and positions are compared, not files.)"""
     from bankledger.samples.generate import generate
     generate(tmp_path)
+    pw = {s["file"]: s["password"] or None for s in truth["statements"]}
     for f in samples.glob("*.pdf"):
-        assert (tmp_path / f.name).read_bytes() == f.read_bytes(), f.name
+        a, b = R.read(f, pw.get(f.name)), R.read(tmp_path / f.name, pw.get(f.name))
+        assert len(a.pages) == len(b.pages), f.name
+        for pa, pb in zip(a.pages, b.pages):
+            assert [(w.text, round(w.x0), round(w.top)) for w in pa.words] == \
+                [(w.text, round(w.x0), round(w.top)) for w in pb.words], f.name
