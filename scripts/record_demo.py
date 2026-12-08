@@ -7,7 +7,9 @@ is on screen from the first frame), and drives the real app at a calm pace with 
 added, the first statement's columns checked on the real page (one edge dragged off and back to show the proof
 reacting), the proof and the rows, the second month with no setup, a locked statement with a wrong and then the
 right password, the statement with the planted bad row and its blocked export, the exports themselves (Excel and
-the Tally file shown from their real contents, the check report opened), a scanned PDF refused, and a terminal clip
+the Tally file shown from their real contents, the check report opened), a scanned PDF refused, a bank that prints
+the amounts on the last line of each row (the switch flipped off and back on), a statement with headings on the
+first page only (the row that crosses a page break and its note), and a terminal clip
 that replays the real output of a clean install. Writes h264 mp4 files, full-size PNG stills, and facts.json with
 every number shown and where it comes from.
 
@@ -552,6 +554,92 @@ async def record(out: Path, url: str, store: Store, facts: dict, term_html: Path
         await ready(".acct")
         await still("08b_accounts")
 
+        # ------------------------------------------------ 10: amounts on the last line of each row (Lotus)
+        green = store.create_account("Green Chilli Caterers current account", "Lotus Pond Sample Bank", "5310")["slug"]
+        await page.goto(url + f"#/a/{green}")
+        await ready("#dz")
+        await hu.move(540, 300, 10)
+        await rec.start()
+        await hu.wait(500)
+        await hu.to("#dz button", 600)
+        await page.set_input_files("#dz input", str(S / "lotus_2026-10.pdf"))
+        await ready("#prev .verdict.ties")
+        await hu.wait(700)
+        await hu.to("label:has(#dabove)", 700, dx=0.5)
+        await hu.wait(1200)
+        await hu.scroll_to("#prev table", 80, 900)
+        await hu.to("#prev table tr:nth-child(3) td:nth-child(2)", 700, dx=0.3)
+        await hu.wait(1500)
+        await still("10a_switch_on")
+        right = await page.inner_text("#prev table tr:nth-child(3) td:nth-child(2)")
+        await hu.scroll_to("label:has(#dabove)", 200, 700)
+        await hu.click("label:has(#dabove)", after=200)
+        await page.wait_for_function(f"!document.querySelector('#prev').innerText.includes({json.dumps(right)})")
+        await hu.wait(400)
+        await hu.scroll_to("#prev table", 80, 700)
+        await hu.to("#prev table tr:nth-child(3) td:nth-child(2)", 700, dx=0.3)
+        await hu.wait(1700)
+        await still("10b_switch_off")
+        off_text = await page.inner_text("#prev table tr:nth-child(3) td:nth-child(2)")
+        off_verdict = await page.inner_text("#prev .verdict")
+        await hu.scroll_to("label:has(#dabove)", 200, 700)
+        await hu.click("label:has(#dabove)", after=200)
+        await page.wait_for_function(f"document.querySelector('#prev').innerText.includes({json.dumps(right)})")
+        await hu.wait(900)
+        await hu.click("#ok", after=300)
+        await ready(".rowh .verdict")
+        await hu.to(".proof p.sub", 600, dx=0.3)
+        await hu.wait(1800)
+        await still("10c_lotus_proof")
+        facts["clips"]["10_wrapped_descriptions"] = {"seconds": await rec.stop(out / "10_wrapped_descriptions.mp4")}
+        gs = (await api(f"accounts/{green}"))["statements"][0]
+        gfull = await api(f"accounts/{green}/statements/{gs['id']}")
+        facts["screens"]["10_lotus"] = {**_proof_facts(gfull, f"/api/accounts/{green}/statements/{gs['id']}"),
+                                        "switch_set_by_itself": True, "row_2_with_switch_on": right,
+                                        "row_2_with_switch_off": off_text, "verdict_with_switch_off": off_verdict,
+                                        "layout_saved": store.template(store.account(green)["template"]).to_dict()}
+
+        # ------------------------------------------------ 11: headings on the first page only (Heron)
+        from bankledger.samples.generate import variant
+        hdir = work / "heron"
+        hdir.mkdir(exist_ok=True)
+        tr = next(t for t in (variant("heron", seed, hdir, plant_rate=0) for seed in range(700, 720))
+                  if t["split_rows"] >= 1)
+        heron = store.create_account("Heron test account", "Heron Sample Bank", "")["slug"]
+        await page.goto(url + f"#/a/{heron}")
+        await ready("#dz")
+        await hu.move(540, 300, 10)
+        await rec.start()
+        await hu.wait(500)
+        await hu.to("#dz button", 600)
+        await page.set_input_files("#dz input", str(hdir / tr["file"]))
+        await ready("#prev .verdict")
+        await hu.wait(900)
+        await hu.click("#ok", after=300)
+        await ready(".rowh .verdict")
+        await hu.wait(600)
+        await hu.to(".checklist li:last-child b", 600, dx=0.2)
+        await hu.wait(1200)
+        await hu.scroll_to("#tabs", 40, 900)
+        await hu.click(".tab[data-f=note]", after=500)
+        await ready(".rnote")
+        await hu.to(".rnote", 600, dx=0.3)
+        await hu.wait(1200)
+        await hu.click("#rows tr[data-n] td:nth-child(3)", after=300)
+        await page.wait_for_function("(() => { const i = document.querySelector('.cropline img'); "
+                                     "return i && i.complete && i.naturalWidth > 100; })()")
+        await hu.to(".cropline img", 700, dx=0.92, dy=0.5)
+        await hu.wait(1800)
+        await still("11a_page_break_note")
+        facts["clips"]["11_page_break_note"] = {"seconds": await rec.stop(out / "11_page_break_note.mp4")}
+        hs = (await api(f"accounts/{heron}"))["statements"][0]
+        hfull = await api(f"accounts/{heron}/statements/{hs['id']}")
+        facts["screens"]["11_heron"] = {**_proof_facts(hfull, f"/api/accounts/{heron}/statements/{hs['id']}"),
+                                        "made_by": f"bankledger.samples.generate.variant('heron', seed, plant_rate=0), "
+                                                   f"file {tr['file']}",
+                                        "rows_with_note": [(r["n"], r["description"], r["note"])
+                                                           for r in hfull["rows"] if r.get("note")]}
+
         # ------------------------------------------------ 9: install and start (real output)
         await page.goto(term_html.resolve().as_uri())
         await hu.move(1000, 1300, 10)
@@ -594,10 +682,14 @@ def main():
     store = Store(work / "data")
     store.sample_files()      # the sample band shows from the first frame
     srv, url = serve(store, a.port, False, block=False)
-    ev = sorted((ROOT / "reports").glob("*-evaluation.json"))
+    def _order(f: Path):      # 2026-12-08-evaluation.json, then 2026-12-08-evaluation-2.json, and so on
+        stem = f.stem.split("-evaluation")
+        return stem[0], int(stem[1].lstrip("-") or 1)
+    ev = sorted((ROOT / "reports").glob("*-evaluation*.json"), key=_order)
     facts = {"recorded_at": datetime.now().isoformat(timespec="seconds"), "viewport": [W, H], "fps": FPS,
-             "data": "invented sample statements from four invented banks (Peacock, Monsoon, Neem Tree, Kite Sample "
-                     "Bank), made by the sample maker in this repository; every page says SAMPLE DATA",
+             "data": "invented sample statements from five invented banks (Peacock, Monsoon, Neem Tree, Kite and Lotus "
+                     "Pond Sample Bank), plus one invented Heron Sample Bank statement for clip 11, all made by the "
+                     "sample maker in this repository; every page says SAMPLE DATA",
              "app_version": __import__("bankledger").__version__, "clips": {}, "screens": {},
              "evaluation": json.loads(ev[-1].read_text())["fixed_total"] if ev else None,
              "evaluation_variants": json.loads(ev[-1].read_text())["variants_total"] if ev else None,
