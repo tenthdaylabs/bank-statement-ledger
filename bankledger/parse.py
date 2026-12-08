@@ -131,13 +131,17 @@ def _shift(h: Header | None, t: Template) -> float:
     return statistics.median(d) if d else 0.0
 
 
-def _labels_in(doc: Doc) -> list[Found]:
+def _labels_in(doc: Doc, t: Template | None = None) -> list[Found]:
     """Opening, closing and totals printed with a label: 'Opening Balance : 2,45,118.40', or a box with the labels
-    on one line and the amounts under them."""
+    on one line and the amounts under them. The table's own headings are left out: a balance column headed
+    'Closing Balance' is a heading, and the number under it is the first row's balance, not the closing balance."""
     out: list[Found] = []
     for p in doc.pages:
         lines = lines_of(p.words)
+        head = _page_header(p, lines, t) if t is not None else None
         for k, ln in enumerate(lines):
+            if head is not None and head.top - 1 <= ln.top and ln.bottom <= head.bottom + 1:
+                continue
             text = ln.text
             for kind, rx in LABELS:
                 for m in rx.finditer(text):
@@ -372,7 +376,7 @@ def parse(doc: Doc, t: Template) -> Parsed:
                 last = r.date
             else:
                 r.date = last
-    found = _labels_in(doc) + found
+    found = _labels_in(doc, t) + found
     last4 = ""
     for p in doc.pages[:1]:
         for ln in lines_of(p.words):
@@ -447,27 +451,41 @@ def fit_wrap(doc: Doc, t: Template) -> bool | None:
         t.desc_above = False
         return None
     rows = [i for i, x in enumerate(seq) if x[1] == "row"]
-    above = below = 0
+    before = after = False
     if rows:
-        if any(i < rows[0] for i in texts):
-            above += 3
-        if any(i > rows[-1] and seq[i][0] == seq[rows[-1]][0] for i in texts):
-            below += 3
+        before = any(i < rows[0] for i in texts)
+        after = any(i > rows[-1] and seq[i][0] == seq[rows[-1]][0] for i in texts)
+    sp_above = sp_below = wd_above = wd_below = 0       # votes from the space between lines, and from the words
     for i in texts:
         pg, _, top, bot, desc = seq[i]
         if START.search(desc.strip()):
-            above += 1
+            wd_above += 1
         if 0 < i < len(seq) - 1 and seq[i - 1][0] == pg == seq[i + 1][0]:
             ga, gb = top - seq[i - 1][3], seq[i + 1][2] - bot
             if gb + 1 < ga:
-                above += 1
+                sp_above += 1
             elif ga + 1 < gb:
-                below += 1
+                sp_below += 1
     for i in rows:
         if i > 0 and seq[i - 1][1] == "text" and START.search(seq[i][4].strip()):
-            below += 1
+            wd_below += 1
+    above = 3 * before + sp_above + wd_above
+    below = 3 * after + sp_below + wd_below
     t.desc_above = above > below
-    if abs(above - below) >= 3:
+    # Text on both sides of the rows: the amounts are most likely printed in the middle of each row.
+    both = (before and after) or (min(sp_above, sp_below) >= 3 and 4 * min(sp_above, sp_below) >= max(sp_above, sp_below))
+    if both:
+        t.notes.append("Description text sits both above and below the lines with the amounts, as when a bank prints "
+                       "the amounts in the middle of each row. This version reads a description on one side of its "
+                       "amounts only, so parts of descriptions may be joined to the row next to them. The money "
+                       "is not affected. Check the descriptions against the page.")
+        return None
+    # Words alone decide only when they are on a good share of the wrapped rows: a few continuation lines that
+    # happen to start with 'bill' or 'to' are not enough to be sure.
+    runs = sum(1 for k, i in enumerate(texts) if k == 0 or texts[k - 1] != i - 1)
+    placed = before or after or sp_above or sp_below
+    thin = not placed and max(wd_above, wd_below) < max(3, 0.3 * runs)
+    if abs(above - below) >= 3 and not thin:
         return t.desc_above
     t.notes.append("I could not tell for sure whether each row's description starts above the line with its "
                    "amounts or on it. Check the switch 'The description starts above the line with the amounts' "
