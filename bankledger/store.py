@@ -448,7 +448,8 @@ class Store:
         out.parent.mkdir(exist_ok=True)
         scale = json.loads((d / "pages" / "scale.json").read_text())["scale"] if (d / "pages" / "scale.json").exists() \
             else 2.0
-        return R.crop(d / "pages" / f"page-{int(page)}.png", (x0 - 6, top - 16, x1 + 6, bottom + 16), out, scale)
+        return R.crop(d / "pages" / f"page-{int(page)}.png", (x0 - 6, top - 16, x1 + 6, bottom + 16), out, scale,
+                      mark=(top - 3, bottom + 3))
 
     def export(self, slug: str, sid: str, kind: str, with_failures: bool = False, ledger: str | None = None,
                other_ledger: str | None = None, company: str | None = None) -> dict:

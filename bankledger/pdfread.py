@@ -157,14 +157,23 @@ def render_pages(path: str | Path, out_dir: str | Path, password: str | None = N
     return outs
 
 
-def crop(page_png: str | Path, box: tuple[float, float, float, float], out: str | Path, scale: float = 2.0) -> Path:
-    """Cut x0, top, x1, bottom (in points) out of a page picture."""
-    from PIL import Image
+def crop(page_png: str | Path, box: tuple[float, float, float, float], out: str | Path, scale: float = 2.0,
+         mark: tuple[float, float] | None = None) -> Path:
+    """Cut x0, top, x1, bottom (in points) out of a page picture. mark=(top, bottom) outlines that band (the row)."""
+    from PIL import Image, ImageDraw
 
     with Image.open(page_png) as im:
+        im = im.convert("RGB")
         x0, t, x1, b = (max(0, round(v * scale)) for v in box)
         x1, b = min(x1, im.width), min(b, im.height)
-        im.crop((x0, t, x1, b)).save(out, optimize=True)
+        part = im.crop((x0, t, x1, b))
+        if mark:
+            over = Image.new("RGBA", part.size, (0, 0, 0, 0))
+            d = ImageDraw.Draw(over)
+            y0, y1 = round(mark[0] * scale) - t, round(mark[1] * scale) - t
+            d.rectangle((2, y0, part.width - 3, y1), fill=(61, 220, 151, 60), outline=(20, 33, 61, 255), width=3)
+            part = Image.alpha_composite(part.convert("RGBA"), over).convert("RGB")
+        part.save(out, optimize=True)
     return Path(out)
 
 

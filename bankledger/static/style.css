@@ -185,6 +185,7 @@ a.btn{text-decoration:none}
 .prev table{width:100%;border-collapse:collapse;font-size:12.5px}
 .prev td,.prev th{padding:4px 6px;border-bottom:1px solid var(--inkwash);text-align:left;vertical-align:top}
 .prev th{font-size:10.5px;text-transform:uppercase;color:var(--mute)}
+.prev td.d{white-space:nowrap}
 .prev td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .prev tr.fail td{background:var(--ink);color:var(--sheet)}
 .bigline{font-size:15px;margin:0 0 8px}

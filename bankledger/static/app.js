@@ -163,8 +163,9 @@ async function accountPage(slug) {
   const input = $("input", dz);
   $("button", dz).onclick = () => input.click();
   const add = async (files) => {
+    const batch = ++BATCH;
     for (const f of files) {
-      const item = {name: f.name, state: "uploading"};
+      const item = {name: f.name, state: "uploading", batch, single: files.length === 1};
       queue(slug).push(item); drawQueue(slug);
       try { Object.assign(item, await upload(f), {state: "waiting"}); } catch (e) { Object.assign(item, {state: "stop", message: e.message}); }
       drawQueue(slug);
@@ -176,7 +177,7 @@ async function accountPage(slug) {
   dz.ondragleave = () => dz.classList.remove("over");
   dz.ondrop = (e) => { e.preventDefault(); dz.classList.remove("over"); add([...e.dataTransfer.files]); };
   $$(".samplebtn").forEach((b) => b.onclick = async () => {
-    const item = {name: b.dataset.f, state: "uploading"};
+    const item = {name: b.dataset.f, state: "uploading", batch: ++BATCH, single: true};
     queue(slug).push(item); drawQueue(slug);
     Object.assign(item, await api(`accounts/${slug}/sample`, {file: b.dataset.f}), {state: "waiting"});
     runQueue(slug);
@@ -211,7 +212,7 @@ function drawQueue(slug) {
     if (!$("input:focus")) inp.focus();
   });
 }
-let RUNNING = false;
+let RUNNING = false, BATCH = 0;
 async function runQueue(slug) {
   if (RUNNING) return;
   RUNNING = true;
@@ -230,8 +231,8 @@ async function runQueue(slug) {
       else { Object.assign(it, {state: "stop", message: r.message}); }
       drawQueue(slug);
     }
-    const q = queue(slug);
-    if (q.length === 1 && q[0].state === "done" && !q[0].shown) { q[0].shown = true; location.hash = `#/a/${slug}/s/${q[0].statement.id}`; }
+    const one = queue(slug).find((x) => x.single && x.state === "done" && !x.shown);
+    if (one) { one.shown = true; location.hash = `#/a/${slug}/s/${one.statement.id}`; }
   } finally { RUNNING = false; }
 }
 
@@ -358,7 +359,7 @@ async function setupPage(slug, job) {
       <p class="sub" style="margin:0 0 8px">Running balance agrees on ${p.rows_ok} of ${r.count} rows. Opening ${money(p.opening)} + credits ${money(p.credits)} - debits ${money(p.debits)} = ${money(p.closing_computed)}; printed closing ${money(p.closing_printed) || "not found"}.</p>
       ${fail.length ? `<div class="msg bad">${fail.map((c) => `<b>${esc(c.title)}:</b> ${esc(c.detail)}`).join("<br>")}</div>` : ""}
       <table><tr><th>Date</th><th>Description</th><th>Debit</th><th>Credit</th><th>Balance</th></tr>
-      ${r.rows.map((x) => `<tr class="${x.status === "fail" ? "fail" : ""}"><td>${esc(dmy(x.date))}</td><td>${esc(x.description)}</td><td class="n">${x.debit ? money(x.debit) : ""}</td><td class="n">${x.credit ? money(x.credit) : ""}</td><td class="n">${money(x.balance)}</td></tr>`).join("")}</table>
+      ${r.rows.map((x) => `<tr class="${x.status === "fail" ? "fail" : ""}"><td class="d">${esc(dmy(x.date))}</td><td>${esc(x.description)}</td><td class="n">${x.debit ? money(x.debit) : ""}</td><td class="n">${x.credit ? money(x.credit) : ""}</td><td class="n">${money(x.balance)}</td></tr>`).join("")}</table>
       <p class="sub" style="margin:6px 0 0">First ${r.rows.length} of ${r.count} rows.</p>`;
   }
   $("#ok").onclick = async () => {
