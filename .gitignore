@@ -1,0 +1,16 @@
+.env
+.env.*
+_private/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+bankledger-data/
+bankledger-out/
+sample-statements/
+recordings/
+reports/eval-work/
