@@ -15,7 +15,8 @@ folder. It sends nothing anywhere, has no language model and needs no key. **It 
 changes anything.** The Tally file is written for you to import; the tool never posts into Tally.
 
 **What has been tested:** the reader has been run on invented statements in five made-up layouts, made by the
-sample maker in this repository, on 125 more made the same way, and on 50 in two harder layouts (numbers below). **It has not yet been run on a
+sample maker in this repository, on 125 more made the same way, on 50 in two harder layouts, and on 50 in five
+other layouts drawn by a separate script (numbers below, with what came out wrong). **It has not yet been run on a
 real bank's PDF.** Real banks will have layouts I did not make. When a statement does not tie out with the columns
 found, the column screen lets you fix them on the page, and the proof tells you whether the fix worked. If your
 bank's statement cannot be read, please open an issue with the layout described (no real data).
@@ -134,7 +135,8 @@ are never changed.
    takes the date above it, or the date of its merged date cell when the date column is ruled into cells.
 5. **Which way descriptions wrap** is decided from the statement: text before the first row or after the last one,
    the space between rows, and the words narrations usually start with (UPI, NEFT, ATM and so on). When these do
-   not agree clearly, the columns screen says so and asks you to check the switch.
+   not agree clearly, or the words are the only sign and they are on few of the wrapped rows, the columns screen
+   says so and asks you to check the switch. When text sits on both sides of the rows it says that too.
 6. **The date format** is the one that reads the most dates in the Date column (31/10/2026, 31-Oct-2026,
    31 Oct 2026, 31-10-26 and others; day first).
 7. **The proof** runs on whole paise, so there is no rounding.
@@ -183,13 +185,36 @@ a page break: all 19 came out right and all 19 carry the note "Check this descri
 On the statements of the first report, the amounts-on-the-last-line layout went from 41 of 347 descriptions right
 to 347 of 347, and the first-page-headings layout from 345 of 347 to 347 of 347.
 
-Reading, finding the layout and checking took about 0.06 seconds a page; through the app, which also draws a
+Reading, finding the layout and checking took 0.06 to 0.08 seconds a page; through the app, which also draws a
 picture of every page, about 0.27 seconds a page. The locked sample asks for its password, a wrong password is
 refused with a plain message, and the scanned copy gets the "scanned" message.
 
 These numbers are on statements made by the same sample maker the reader was built against. They show the rules
 work on new rows, page breaks and planted faults. They do not show it works on your bank. Treat them as what it can
 do on known cases, not as a promise.
+
+**A second set, not from the sample maker.** `python scripts/other_layouts.py` draws 50 statements in five other
+invented layouts by itself (other headings, column order, fonts and wording) and reads them with the rules alone
+([report](reports/2026-12-08-other-layouts.md)):
+
+| Layout | Statements | Rows | Rows exactly right | Only a space where a long word was cut | Rows with money wrong | Tie out | Which way descriptions wrap |
+|---|---|---|---|---|---|---|---|
+| Seven columns with a value date, balance headed "Closing Balance" | 10 | 467 | 443 | 24 | 0 | 10 of 10 | right and sure, 10 of 10 |
+| One Amount column with a Dr/Cr column | 10 | 528 | 513 | 15 | 0 | 10 of 10 | right and sure, 10 of 10 |
+| Amounts on the last line, space between rows, plain wording | 10 | 517 | 517 | 0 | 0 | 10 of 10 | right and sure, 10 of 10 |
+| Amounts on the last line, no space between rows, plain wording, headings on the first page only | 10 | 455 | 23 by the rules alone, 455 with the switch set by hand | 0 | 0 | 10 of 10 | not sure, 10 of 10 |
+| Amounts on the middle line of each row | 10 | 542 | 137 | 22 | 0 | 10 of 10 | not sure, 10 of 10, with a note |
+
+No row had a wrong amount or balance, and all 50 tie out. This set found three faults that the first sets could
+not. Two are fixed and have tests (`tests/test_other_layouts.py`); the third is a limit, listed below.
+
+- A balance column headed "Closing Balance" was read as a printed closing balance on every page, so all 10 such
+  statements came out "Does not tie out" with every row right. Fixed: 10 of 10 tie out.
+- With plain wording and no space between rows, a few continuation lines that happened to start with "bill" were
+  enough for the wrap rule to be sure, and wrong, on 5 of 10 statements. Fixed: words alone now count only when
+  they are on a good share of the wrapped rows. It is "not sure" on all 10 and the screen asks.
+- Amounts on the middle line of a row were read as if the layout were clear. Now the columns screen says the
+  text sits on both sides. The descriptions are still not read right (next list).
 
 **What still fails or is not proved, measured:**
 
@@ -198,7 +223,14 @@ do on known cases, not as a promise.
   between rows, it was right and sure on 10 of 25 statements and said it was not sure on the other 15 (it then
   guessed wrong; the columns screen asks you to check the switch). It was never wrong while saying it was sure, and
   layouts with space between rows were right on 75 of 75. A real bank with its own wording and tight rows may need
-  the switch set by hand once.
+  the switch set by hand once. On the second set that was all 10 statements of the tight layout: 23 of 455 rows
+  right before the switch is set, 455 of 455 after.
+- **Amounts printed in the middle of each row**, with description lines above and below them, are not read right:
+  137 of 542 rows exactly right on the second set. The reader takes a description from one side of its amounts
+  only, so parts of descriptions go to the row next to them. The money is right and the proof ties out, and the
+  columns screen says what it saw, but no setting fixes this in version 0.1.
+- **A long word the bank cut at the column width** comes out with a space in it (`Pay ment`): 39 of 995 rows on
+  the two layouts of the second set that had long words. Nothing on the page says whether a space belongs there.
 - **A description that crosses into a page with no headings** is joined to the row before, but the tool cannot
   prove it belongs there, so the row is marked to look over. It does not block the export.
 - **The proof checks money, not words.** A description joined to the wrong row, or a reference cut short, does not
@@ -209,8 +241,8 @@ Other limits:
 
 - Never run on a real bank's PDF yet.
 - The automated checks (tests on Python 3.10 and 3.12, Linux and Windows) have not run yet either; they first run
-  when the repository is published. The tests were run by hand: all 84 pass on Python 3.12 and 3.13 (Linux), and
-  on Python 3.10 (Linux) 82 pass and the 2 browser tests skip because that machine has no headless browser.
+  when the repository is published. The tests were run by hand: all 87 pass on Python 3.12 and 3.13 (Linux), and
+  on Python 3.10 (Linux) 85 pass and the 2 browser tests skip because that machine has no headless browser.
 - Scanned statements are not read (version 0.2 may add text recognition).
 - A statement must have a running balance column. Without one, only the closing balance could be checked, and
   version 0.1 does not read such statements.
@@ -244,7 +276,8 @@ text or amounts. See [docs/LAYOUTS.md](docs/LAYOUTS.md) to share one.
 
 Development: `pip install -e .[dev]`, `python -m pytest`. The sample statements are made again with
 `python -m bankledger.samples.generate bankledger/samples/files` (needs reportlab); the test suite checks that
-the shipped files match what it makes (the same words in the same places). Demo clips are recorded with `python scripts/record_demo.py --out
+the shipped files match what it makes (the same words in the same places). `python scripts/other_layouts.py`
+measures the reader on layouts the sample maker did not draw (needs reportlab). Demo clips are recorded with `python scripts/record_demo.py --out
 recordings` (needs `python -m playwright install chromium` and ffmpeg).
 
 ## Open source

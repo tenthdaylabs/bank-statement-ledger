@@ -24,6 +24,19 @@ Fixes after the first check:
   the wrap rule does without its word list. A report of the same day no longer overwrites the one before.
 - README: the container and the automated checks have not run yet; it now says so.
 
+Fixes after a second check, on 50 statements in five layouts drawn by a separate script
+(`scripts/other_layouts.py`, report in `reports/`):
+
+- A balance column headed "Closing Balance" is no longer read as a printed closing balance. Every such statement
+  used to come out "Does not tie out" with all rows right: 0 of 10 tied out, now 10 of 10.
+- The rule that sets "The description starts above the line with the amounts" no longer trusts a few lines that
+  happen to start with a word like "bill". Words alone count only when they are on a good share of the wrapped
+  rows. On tight rows with plain wording it used to be sure and wrong on 5 of 10 statements; now it says it is not
+  sure on all 10 and the columns screen asks.
+- Amounts printed in the middle of each row: the columns screen now says that description text sits on both sides
+  of the amounts. These descriptions are still not read right (137 of 542 rows); the money is, and the proof ties.
+- README: the second set, a long word cut by the bank coming out with a space in it, and the test count.
+
 What the first version has:
 
 - `bankledger app`: a local page (127.0.0.1 only) for the whole job. Bank accounts with their Tally ledger names;
