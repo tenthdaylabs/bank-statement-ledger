@@ -189,7 +189,26 @@ LAYOUTS = {
             Col("desc", ["Transaction", "Details"], 150, 330), Col("debit", ["Debit"], 330, 405, "r"),
             Col("credit", ["Credit"], 405, 480, "r"), Col("balance", ["Balance"], 480, 559, "r")],
         carry=False, open_row="Balance Brought Forward", close_row=None, summary="end", ruled=True, merged=True),
+    # Stress layouts for the evaluation only (not in the sample set): what version 0.1 does not handle.
+    "lotus": dict(
+        bank="Lotus Pond Sample Bank", font="Helvetica", bold="Helvetica-Bold", size=8, pitch=10.5,
+        date_fmt="%d/%m/%Y", cols=[
+            Col("date", ["Date"], 36, 84), Col("desc", ["Narration"], 88, 270), Col("ref", ["Ref No"], 274, 340),
+            Col("debit", ["Debit"], 344, 414, "r"), Col("credit", ["Credit"], 418, 488, "r"),
+            Col("balance", ["Balance"], 492, 559, "r")],
+        carry=False, open_row="Opening Balance", close_row="Closing Balance", summary=None, ruled=False, merged=False,
+        amounts_last=True),
+    "heron": dict(
+        bank="Heron Sample Bank", font="Helvetica", bold="Helvetica-Bold", size=8, pitch=10.5,
+        date_fmt="%d/%m/%Y", cols=[
+            Col("date", ["Date"], 36, 84), Col("desc", ["Narration"], 88, 270), Col("ref", ["Ref No"], 274, 340),
+            Col("debit", ["Debit"], 344, 414, "r"), Col("credit", ["Credit"], 418, 488, "r"),
+            Col("balance", ["Balance"], 492, 559, "r")],
+        carry=False, open_row="Opening Balance", close_row="Closing Balance", summary=None, ruled=False, merged=False,
+        repeat_header=False),
 }
+STRESS = {"lotus": "amounts printed on the last line of a wrapped description, not the first",
+          "heron": "column headings printed on the first page only"}
 
 
 def statement_set() -> list[Statement]:
@@ -268,9 +287,13 @@ def render(st: Statement, path: Path, password: str | None = None) -> dict:
     lines: list[tuple] = []
     if lay["open_row"]:
         lines.append(("special", lay["open_row"], st.opening))
+    n_lines: dict[int, int] = {}
     for i, r in enumerate(st.rows):
-        for k, t in enumerate(_wrap(r.desc, font, size, desc.x1 - desc.x0 - 4)):
+        wrapped = _wrap(r.desc, font, size, desc.x1 - desc.x0 - 4)
+        n_lines[i] = len(wrapped)
+        for k, t in enumerate(wrapped):
             lines.append(("row", i, k, t))
+    last = bool(lay.get("amounts_last"))
     if lay["close_row"]:
         lines.append(("special", lay["close_row"], st.closing))
 
@@ -350,6 +373,8 @@ def render(st: Statement, path: Path, password: str | None = None) -> dict:
         c.rect(LEFT, H - table_top - head_h + 2, RIGHT - LEFT, head_h, stroke=0, fill=1)
         c.setFillColorRGB(0, 0, 0)
         for col in lay["cols"]:
+            if pno > 1 and not lay.get("repeat_header", True):
+                break
             for k, lab in enumerate(col.label):
                 text(col, table_top + 3 + k * pitch, lab, bold)
         y = table_top + head_h
@@ -368,11 +393,12 @@ def render(st: Statement, path: Path, password: str | None = None) -> dict:
             r = st.rows[i]
             if k == 0 and row_spans and row_spans[-1][0] >= 0:
                 y += 3
-            if k == 0:
+            if k == (n_lines[i] - 1 if last else 0):
                 cells = _cell_texts(lay, r)
                 for key, s in cells.items():
                     if key in cols and s and not (key == "date" and lay["merged"]):
                         text(cols[key], y, s)
+            if k == 0:
                 truth_rows.append({"date": r.d.isoformat(), "description": "", "reference": r.ref if "ref" in cols else "",
                                    "debit": r.debit, "credit": r.credit, "balance": r.balance, "page": pno})
             elif not row_spans or row_spans[-1][0] != i:
@@ -503,20 +529,23 @@ def generate(out: str | Path) -> dict:
     for st in statement_set():
         pw = PASSWORD if st.layout == "monsoon" else None
         truth["statements"].append(render(st, out / f"{st.key}.pdf", pw))
+    import hashlib
+    for s in truth["statements"]:
+        s["sha256"] = hashlib.sha256((out / s["file"]).read_bytes()).hexdigest()
     scanned_copy(out / "peacock_2026-10.pdf", out / "scanned_peacock_2026-10.pdf")
     truth["scanned"] = ["scanned_peacock_2026-10.pdf"]
     (out / "truth.json").write_text(json.dumps(truth, indent=1), encoding="utf-8")
     return truth
 
 
-def variant(layout: str, seed: int, out: str | Path) -> dict:
+def variant(layout: str, seed: int, out: str | Path, plant_rate: float = 0.3) -> dict:
     """One more invented statement in a layout, for measuring on more than the fixed set."""
     rng = random.Random(seed)
     month = date(2026, rng.randint(1, 11), 1)
     st = Statement(f"{layout}_v{seed}", layout, LAYOUTS[layout]["bank"], "Sample Branch", "Variant Holder (sample)",
                    "XXXXXX" + str(rng.randint(1000, 9999)), month, rng.randint(80000, 900000) * 100 + rng.randint(0, 99))
     st.rows = make_rows(seed * 7 + 3, month, st.opening, rng.randint(20, 80))
-    if rng.random() < 0.3:
+    if rng.random() < plant_rate:
         plant(st, rng.randrange(1, len(st.rows) - 1))
     p = Path(out) / f"{st.key}.pdf"
     return render(st, p, PASSWORD if layout == "monsoon" else None)

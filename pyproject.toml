@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bank-statement-ledger"
+version = "0.1.0"
+description = "Bank statement PDFs to a verified ledger, in your browser on your own computer: columns checked on the real page, a running-balance proof for every row, Excel, CSV and Tally import files. Sends nothing."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [{name = "Tenth Day Labs"}]
+dependencies = [
+  "pdfplumber>=0.11",
+  "pypdfium2>=4.20",
+  "Pillow>=10.0",
+  "openpyxl>=3.1",
+  "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+samples = ["reportlab>=4.0"]
+dev = ["pytest>=8.0", "reportlab>=4.0", "playwright>=1.40"]
+
+[project.scripts]
+bankledger = "bankledger.cli:main"
+
+[project.urls]
+Homepage = "https://tenthdaylabs.com"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+include = ["bankledger*"]
+
+[tool.setuptools.package-data]
+bankledger = ["static/*", "static/fonts/*", "samples/files/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

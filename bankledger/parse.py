@@ -200,10 +200,12 @@ def fit_dates(doc: Doc, t: Template) -> None:
                 continue
             parts = _assign(ln.words, sc)
             d = _txt(parts.get("date"))
-            if not d:
+            if not d or FOOTER.search(ln.text) or _special(ln.text):
                 continue
-            texts.append(d)
             has_money = any(parse_amount(_txt(parts.get(r))) for r in ("debit", "credit", "amount"))
+            if not has_money and set(parts) - {"date", "description", "value_date"}:
+                continue      # a line that is not a row and not a merged date cell
+            texts.append(d)
             if not has_money:
                 off_row += 1
     fmt, n = guess_format(texts)
@@ -310,8 +312,12 @@ def parse(doc: Doc, t: Template) -> Parsed:
                 continue
             if t.date_fill == "cells" and set(parts) <= {"date"}:
                 continue
+            if (current is None and used and used <= {"description", "reference", "value_date"}
+                    and not FOOTER.search(ln.text)):
+                unread.append({"page": p.n, "top": ln.top, "text": ln.text, "kind": "text"})
+                continue
             if any(parse_amount(w.text) for w in ln.words) and not FOOTER.search(ln.text):
-                unread.append({"page": p.n, "top": ln.top, "text": ln.text})
+                unread.append({"page": p.n, "top": ln.top, "text": ln.text, "kind": "amount"})
         if page_rows:
             pages_with_rows.append(p.n)
         if t.date_fill == "cells" and dcol is not None:

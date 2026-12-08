@@ -1,0 +1,2570 @@
+{
+ "note": "Invented statements made by bankledger.samples.generate. Amounts are in paise.",
+ "statements": [
+  {
+   "file": "peacock_2026-10.pdf",
+   "layout": "peacock",
+   "bank": "Peacock Sample Bank",
+   "holder": "Tamarind Lane Traders (sample)",
+   "account": "XXXXXXXX4471",
+   "password": "",
+   "opening": 24511840,
+   "closing": 4217177,
+   "pages": 3,
+   "rows": [
+    {
+     "date": "2026-10-01",
+     "description": "ELECTRICITY BILL PAYMENT CONSUMER 9947290794 VIA BBPS",
+     "reference": "N372724777",
+     "debit": 1183100,
+     "credit": 0,
+     "balance": 23328740,
+     "page": 1
+    },
+    {
+     "date": "2026-10-01",
+     "description": "ELECTRICITY BILL PAYMENT CONSUMER 6544385715 VIA BBPS",
+     "reference": "N171754410",
+     "debit": 205300,
+     "credit": 0,
+     "balance": 23123440,
+     "page": 1
+    },
+    {
+     "date": "2026-10-02",
+     "description": "GST PAYMENT CHALLAN CPIN 2600006611 OCT 2026",
+     "reference": "N775872064",
+     "debit": 3501600,
+     "credit": 0,
+     "balance": 19621840,
+     "page": 1
+    },
+    {
+     "date": "2026-10-02",
+     "description": "UPI/371161027096/Paid to Om Sai Packaging for packing material",
+     "reference": "UPI61027096",
+     "debit": 2331700,
+     "credit": 0,
+     "balance": 17290140,
+     "page": 1
+    },
+    {
+     "date": "2026-10-02",
+     "description": "NEFT DR-SMPL0003186-Hilltop Rice Mill-BILL NO 3145",
+     "reference": "N550145315",
+     "debit": 8937300,
+     "credit": 0,
+     "balance": 8352840,
+     "page": 1
+    },
+    {
+     "date": "2026-10-03",
+     "description": "SMS ALERT CHARGES FOR THE QUARTER INCL GST",
+     "reference": "",
+     "debit": 1770,
+     "credit": 0,
+     "balance": 8351070,
+     "page": 1
+    },
+    {
+     "date": "2026-10-03",
+     "description": "IMPS/P2A/946149682633/Prakash Joshi/advance",
+     "reference": "N755340245",
+     "debit": 2355850,
+     "credit": 0,
+     "balance": 5995220,
+     "page": 1
+    },
+    {
+     "date": "2026-10-04",
+     "description": "ATM CASH WITHDRAWAL NIZAMABAD ATM 57",
+     "reference": "",
+     "debit": 2000000,
+     "credit": 0,
+     "balance": 3995220,
+     "page": 1
+    },
+    {
+     "date": "2026-10-05",
+     "description": "IMPS/P2A/353009753391/Lalitha Devi/advance",
+     "reference": "N978108156",
+     "debit": 1835100,
+     "credit": 0,
+     "balance": 2160120,
+     "page": 1
+    },
+    {
+     "date": "2026-10-06",
+     "description": "UPI/216410105034/Meena Textiles/Payment received for office rent",
+     "reference": "UPI10105034",
+     "debit": 0,
+     "credit": 333600,
+     "balance": 2493720,
+     "page": 1
+    },
+    {
+     "date": "2026-10-06",
+     "description": "NEFT CR-SMPL0008144-Saffron Spice Traders-INVOICE 837/OCT",
+     "reference": "N173847801",
+     "debit": 0,
+     "credit": 2856750,
+     "balance": 5350470,
+     "page": 1
+    },
+    {
+     "date": "2026-10-06",
+     "description": "NEFT CR-SMPL0261163-Lakshmi Agencies-ADVANCE RECEIVED",
+     "reference": "N150034369",
+     "debit": 0,
+     "credit": 5000000,
+     "balance": 10350470,
+     "page": 1
+    },
+    {
+     "date": "2026-10-07",
+     "description": "CHQ DEPOSIT 000339 CLEARING Meena Textiles",
+     "reference": "000339",
+     "debit": 0,
+     "credit": 18721094,
+     "balance": 29071564,
+     "page": 1
+    },
+    {
+     "date": "2026-10-07",
+     "description": "SALARY OCT 2026 STAFF HARPREET SINGH",
+     "reference": "N434797745",
+     "debit": 1509903,
+     "credit": 0,
+     "balance": 27561661,
+     "page": 1
+    },
+    {
+     "date": "2026-10-07",
+     "description": "UPI/698946464148/Paid to Coral Cold Storage for transport charges",
+     "reference": "UPI46464148",
+     "debit": 1220100,
+     "credit": 0,
+     "balance": 26341561,
+     "page": 1
+    },
+    {
+     "date": "2026-10-08",
+     "description": "CASH DEPOSIT BY SELF AT SECUNDERABAD BRANCH",
+     "reference": "",
+     "debit": 0,
+     "credit": 1293564,
+     "balance": 27635125,
+     "page": 1
+    },
+    {
+     "date": "2026-10-08",
+     "description": "UPI/800469001284/Paid to Silver Oak Interiors for advance for order",
+     "reference": "UPI69001284",
+     "debit": 393750,
+     "credit": 0,
+     "balance": 27241375,
+     "page": 1
+    },
+    {
+     "date": "2026-10-10",
+     "description": "UPI/926861508081/Paid to Nova Tech Services for office rent",
+     "reference": "UPI61508081",
+     "debit": 1701000,
+     "credit": 0,
+     "balance": 25540375,
+     "page": 1
+    },
+    {
+     "date": "2026-10-10",
+     "description": "GST PAYMENT CHALLAN CPIN 2600001949 OCT 2026",
+     "reference": "N808810890",
+     "debit": 7273900,
+     "credit": 0,
+     "balance": 18266475,
+     "page": 1
+    },
+    {
+     "date": "2026-10-11",
+     "description": "ATM CASH WITHDRAWAL NIZAMABAD ATM 94",
+     "reference": "",
+     "debit": 2000000,
+     "credit": 0,
+     "balance": 16266475,
+     "page": 1
+    },
+    {
+     "date": "2026-10-13",
+     "description": "POS 4281 Saffron Spice Traders Nellore",
+     "reference": "",
+     "debit": 380900,
+     "credit": 0,
+     "balance": 15885575,
+     "page": 1
+    },
+    {
+     "date": "2026-10-15",
+     "description": "SMS ALERT CHARGES FOR THE QUARTER INCL GST",
+     "reference": "",
+     "debit": 1770,
+     "credit": 0,
+     "balance": 15883805,
+     "page": 2
+    },
+    {
+     "date": "2026-10-15",
+     "description": "NEFT DR-SMPL0007822-Patel Stationers-BILL NO 7782",
+     "reference": "N510757901",
+     "debit": 8701650,
+     "credit": 0,
+     "balance": 7182155,
+     "page": 2
+    },
+    {
+     "date": "2026-10-15",
+     "description": "GST PAYMENT CHALLAN CPIN 2600000615 OCT 2026",
+     "reference": "N144547824",
+     "debit": 4584000,
+     "credit": 0,
+     "balance": 2598155,
+     "page": 2
+    },
+    {
+     "date": "2026-10-15",
+     "description": "POS 5364 Orbit Courier Point Warangal",
+     "reference": "",
+     "debit": 418900,
+     "credit": 0,
+     "balance": 2179255,
+     "page": 2
+    },
+    {
+     "date": "2026-10-15",
+     "description": "CHQ DEPOSIT 000263 CLEARING Green Leaf Caterers",
+     "reference": "000263",
+     "debit": 0,
+     "credit": 6184100,
+     "balance": 8363355,
+     "page": 2
+    },
+    {
+     "date": "2026-10-15",
+     "description": "NEFT CR-SMPL0792941-Meena Textiles-ADVANCE RECEIVED",
+     "reference": "N522534808",
+     "debit": 0,
+     "credit": 7621265,
+     "balance": 15984620,
+     "page": 2
+    },
+    {
+     "date": "2026-10-15",
+     "description": "ACH DR SAMPLE FINANCE LTD LOAN EMI OCT 2026",
+     "reference": "N107222601",
+     "debit": 3034771,
+     "credit": 0,
+     "balance": 12949849,
+     "page": 2
+    },
+    {
+     "date": "2026-10-16",
+     "description": "ELECTRICITY BILL PAYMENT CONSUMER 1530360014 VIA BBPS",
+     "reference": "N360158932",
+     "debit": 1428600,
+     "credit": 0,
+     "balance": 11521249,
+     "page": 2
+    },
+    {
+     "date": "2026-10-16",
+     "description": "CHQ DEPOSIT 000351 CLEARING Jasmine Florists",
+     "reference": "000351",
+     "debit": 0,
+     "credit": 15925800,
+     "balance": 27447049,
+     "page": 2
+    },
+    {
+     "date": "2026-10-17",
+     "description": "ATM CASH WITHDRAWAL SECUNDERABAD ATM 97",
+     "reference": "",
+     "debit": 500000,
+     "credit": 0,
+     "balance": 26947049,
+     "page": 2
+    },
+    {
+     "date": "2026-10-17",
+     "description": "UPI/343773063064/Paid to Sri Venkata Hardware for office rent",
+     "reference": "UPI73063064",
+     "debit": 1454868,
+     "credit": 0,
+     "balance": 25492181,
+     "page": 2
+    },
+    {
+     "date": "2026-10-17",
+     "description": "ELECTRICITY BILL PAYMENT CONSUMER 6189349467 VIA BBPS",
+     "reference": "N251559008",
+     "debit": 1044450,
+     "credit": 0,
+     "balance": 24447731,
+     "page": 2
+    },
+    {
+     "date": "2026-10-17",
+     "description": "UPI/667124459439/Blue Hill Logistics/Payment received for spare parts",
+     "reference": "UPI24459439",
+     "debit": 0,
+     "credit": 2705270,
+     "balance": 27153001,
+     "page": 2
+    },
+    {
+     "date": "2026-10-18",
+     "description": "SMS ALERT CHARGES FOR THE QUARTER INCL GST",
+     "reference": "",
+     "debit": 2950,
+     "credit": 0,
+     "balance": 27150051,
+     "page": 2
+    },
+    {
+     "date": "2026-10-18",
+     "description": "ELECTRICITY BILL PAYMENT CONSUMER 9246415134 VIA BBPS",
+     "reference": "N663694899",
+     "debit": 1189400,
+     "credit": 0,
+     "balance": 25960651,
+     "page": 2
+    },
+    {
+     "date": "2026-10-19",
+     "description": "NEFT CR-SMPL0000473-Pooja Medical Hall-INVOICE 332/OCT",
+     "reference": "N112705299",
+     "debit": 0,
+     "credit": 29894000,
+     "balance": 55854651,
+     "page": 2
+    },
+    {
+     "date": "2026-10-19",
+     "description": "CHQ PAID 000639 Silver Oak Interiors",
+     "reference": "000639",
+     "debit": 4084000,
+     "credit": 0,
+     "balance": 51770651,
+     "page": 2
+    },
+    {
+     "date": "2026-10-20",
+     "description": "CHQ PAID 000210 Pooja Medical Hall",
+     "reference": "000210",
+     "debit": 9074700,
+     "credit": 0,
+     "balance": 42695951,
+     "page": 2
+    },
+    {
+     "date": "2026-10-20",
+     "description": "ATM CASH WITHDRAWAL WARANGAL ATM 87",
+     "reference": "",
+     "debit": 1000000,
+     "credit": 0,
+     "balance": 41695951,
+     "page": 2
+    },
+    {
+     "date": "2026-10-20",
+     "description": "UPI/526316295647/Paid to Blue Hill Logistics for printing job",
+     "reference": "UPI16295647",
+     "debit": 332950,
+     "credit": 0,
+     "balance": 41363001,
+     "page": 2
+    },
+    {
+     "date": "2026-10-20",
+     "description": "ACH DR SAMPLE FINANCE LTD LOAN EMI OCT 2026",
+     "reference": "N483956756",
+     "debit": 2983915,
+     "credit": 0,
+     "balance": 38379086,
+     "page": 2
+    },
+    {
+     "date": "2026-10-20",
+     "description": "POS 9434 Vasavi Steel Works Secunderabad",
+     "reference": "",
+     "debit": 961800,
+     "credit": 0,
+     "balance": 37417286,
+     "page": 2
+    },
+    {
+     "date": "2026-10-21",
+     "description": "SMS ALERT CHARGES FOR THE QUARTER INCL GST",
+     "reference": "",
+     "debit": 3540,
+     "credit": 0,
+     "balance": 37413746,
+     "page": 2
+    },
+    {
+     "date": "2026-10-21",
+     "description": "ATM CASH WITHDRAWAL WARANGAL ATM 60",
+     "reference": "",
+     "debit": 2000000,
+     "credit": 0,
+     "balance": 35413746,
+     "page": 2
+    },
+    {
+     "date": "2026-10-21",
+     "description": "ACH DR SAMPLE FINANCE LTD LOAN EMI OCT 2026",
+     "reference": "N852725330",
+     "debit": 1933900,
+     "credit": 0,
+     "balance": 33479846,
+     "page": 2
+    },
+    {
+     "date": "2026-10-21",
+     "description": "UPI/969784825642/Paid to Hilltop Rice Mill for catering order",
+     "reference": "UPI84825642",
+     "debit": 65500,
+     "credit": 0,
+     "balance": 33414346,
+     "page": 2
+    },
+    {
+     "date": "2026-10-21",
+     "description": "POS 5231 Orbit Courier Point Nizamabad",
+     "reference": "",
+     "debit": 487900,
+     "credit": 0,
+     "balance": 32926446,
+     "page": 2
+    },
+    {
+     "date": "2026-10-23",
+     "description": "SALARY OCT 2026 STAFF FARIDA BEGUM",
+     "reference": "N298446206",
+     "debit": 1631100,
+     "credit": 0,
+     "balance": 31295346,
+     "page": 2
+    },
+    {
+     "date": "2026-10-24",
+     "description": "ACH DR SAMPLE FINANCE LTD LOAN EMI OCT 2026",
+     "reference": "N420905320",
+     "debit": 2906950,
+     "credit": 0,
+     "balance": 28388396,
+     "page": 3
+    },
+    {
+     "date": "2026-10-25",
+     "description": "ACH DR SAMPLE FINANCE LTD LOAN EMI OCT 2026",
+     "reference": "N328941887",
+     "debit": 4097850,
+     "credit": 0,
+     "balance": 24290546,
+     "page": 3
+    },
+    {
+     "date": "2026-10-25",
+     "description": "CHQ PAID 000052 Kiran Electricals",
+     "reference": "000052",
+     "debit": 10778550,
+     "credit": 0,
+     "balance": 13511996,
+     "page": 3
+    },
+    {
+     "date": "2026-10-26",
+     "description": "CHQ PAID 000426 Green Leaf Caterers",
+     "reference": "000426",
+     "debit": 7624500,
+     "credit": 0,
+     "balance": 5887496,
+     "page": 3
+    },
+    {
+     "date": "2026-10-26",
+     "description": "NEFT CR-SMPL0002720-Hilltop Rice Mill-INVOICE 976/OCT",
+     "reference": "N632061512",
+     "debit": 0,
+     "credit": 8303479,
+     "balance": 14190975,
+     "page": 3
+    },
+    {
+     "date": "2026-10-26",
+     "description": "IMPS/P2A/681390719059/Lalitha Devi/advance",
+     "reference": "N406822173",
+     "debit": 3366900,
+     "credit": 0,
+     "balance": 10824075,
+     "page": 3
+    },
+    {
+     "date": "2026-10-27",
+     "description": "ACH DR SAMPLE FINANCE LTD LOAN EMI OCT 2026",
+     "reference": "N268134470",
+     "debit": 3139550,
+     "credit": 0,
+     "balance": 7684525,
+     "page": 3
+    },
+    {
+     "date": "2026-10-27",
+     "description": "SMS ALERT CHARGES FOR THE QUARTER INCL GST",
+     "reference": "",
+     "debit": 1770,
+     "credit": 0,
+     "balance": 7682755,
+     "page": 3
+    },
+    {
+     "date": "2026-10-28",
+     "description": "POS 8673 Coral Cold Storage Nizamabad",
+     "reference": "",
+     "debit": 266532,
+     "credit": 0,
+     "balance": 7416223,
+     "page": 3
+    },
+    {
+     "date": "2026-10-28",
+     "description": "UPI/681352587228/Green Leaf Caterers/Payment received for office rent",
+     "reference": "UPI52587228",
+     "debit": 0,
+     "credit": 1094000,
+     "balance": 8510223,
+     "page": 3
+    },
+    {
+     "date": "2026-10-28",
+     "description": "ACH DR SAMPLE FINANCE LTD LOAN EMI OCT 2026",
+     "reference": "N550468861",
+     "debit": 2992896,
+     "credit": 0,
+     "balance": 5517327,
+     "page": 3
+    },
+    {
+     "date": "2026-10-29",
+     "description": "IMPS/P2A/657419361894/Mohammed Irfan/advance",
+     "reference": "N771063327",
+     "debit": 2553900,
+     "credit": 0,
+     "balance": 2963427,
+     "page": 3
+    },
+    {
+     "date": "2026-10-29",
+     "description": "NEFT CR-SMPL0658936-Lakshmi Agencies-ADVANCE RECEIVED",
+     "reference": "N110174546",
+     "debit": 0,
+     "credit": 5000000,
+     "balance": 7963427,
+     "page": 3
+    },
+    {
+     "date": "2026-10-30",
+     "description": "CHQ PAID 000285 Patel Stationers",
+     "reference": "000285",
+     "debit": 1750100,
+     "credit": 0,
+     "balance": 6213327,
+     "page": 3
+    },
+    {
+     "date": "2026-10-31",
+     "description": "ATM CASH WITHDRAWAL GUNTUR ATM 53",
+     "reference": "",
+     "debit": 2000000,
+     "credit": 0,
+     "balance": 4213327,
+     "page": 3
+    },
+    {
+     "date": "2026-10-31",
+     "description": "INTEREST CREDITED FOR THE PERIOD",
+     "reference": "",
+     "debit": 0,
+     "credit": 3850,
+     "balance": 4217177,
+     "page": 3
+    }
+   ],
+   "planted": [],
+   "split_rows": 1,
+   "date_format": "%d/%m/%Y",
+   "sha256": "bc24d79ceb41ed9587dbf9d4e40046d2ceb641d0ae7e4fb6695c1ed0b397d739"
+  },
+  {
+   "file": "peacock_2026-11.pdf",
+   "layout": "peacock",
+   "bank": "Peacock Sample Bank",
+   "holder": "Tamarind Lane Traders (sample)",
+   "account": "XXXXXXXX4471",
+   "password": "",
+   "opening": 4217177,
+   "closing": 30989349,
+   "pages": 3,
+   "rows": [
+    {
+     "date": "2026-11-01",
+     "description": "ELECTRICITY BILL PAYMENT CONSUMER 5654038560 VIA BBPS",
+     "reference": "N752232657",
+     "debit": 1522486,
+     "credit": 0,
+     "balance": 2694691,
+     "page": 1
+    },
+    {
+     "date": "2026-11-01",
+     "description": "NEFT CR-SMPL0373656-Shree Plastics-ADVANCE RECEIVED",
+     "reference": "N841004766",
+     "debit": 0,
+     "credit": 5000000,
+     "balance": 7694691,
+     "page": 1
+    },
+    {
+     "date": "2026-11-01",
+     "description": "NEFT CR-SMPL0188124-Kiran Electricals-ADVANCE RECEIVED",
+     "reference": "N509004666",
+     "debit": 0,
+     "credit": 11418298,
+     "balance": 19112989,
+     "page": 1
+    },
+    {
+     "date": "2026-11-02",
+     "description": "NEFT CR-SMPL0729700-Patel Stationers-ADVANCE RECEIVED",
+     "reference": "N139563185",
+     "debit": 0,
+     "credit": 17783900,
+     "balance": 36896889,
+     "page": 1
+    },
+    {
+     "date": "2026-11-02",
+     "description": "ATM CASH WITHDRAWAL GUNTUR ATM 36",
+     "reference": "",
+     "debit": 1000000,
+     "credit": 0,
+     "balance": 35896889,
+     "page": 1
+    },
+    {
+     "date": "2026-11-03",
+     "description": "CHQ PAID 000373 Hilltop Rice Mill",
+     "reference": "000373",
+     "debit": 3184200,
+     "credit": 0,
+     "balance": 32712689,
+     "page": 1
+    },
+    {
+     "date": "2026-11-03",
+     "description": "CHQ PAID 000041 Kiran Electricals",
+     "reference": "000041",
+     "debit": 4044700,
+     "credit": 0,
+     "balance": 28667989,
+     "page": 1
+    },
+    {
+     "date": "2026-11-03",
+     "description": "ACH DR SAMPLE FINANCE LTD LOAN EMI NOV 2026",
+     "reference": "N993304108",
+     "debit": 2715600,
+     "credit": 0,
+     "balance": 25952389,
+     "page": 1
+    },
+    {
+     "date": "2026-11-04",
+     "description": "CHQ DEPOSIT 000916 CLEARING Saffron Spice Traders",
+     "reference": "000916",
+     "debit": 0,
+     "credit": 20867650,
+     "balance": 46820039,
+     "page": 1
+    },
+    {
+     "date": "2026-11-05",
+     "description": "CHQ DEPOSIT 000722 CLEARING Classic Printers",
+     "reference": "000722",
+     "debit": 0,
+     "credit": 7111700,
+     "balance": 53931739,
+     "page": 1
+    },
+    {
+     "date": "2026-11-05",
+     "description": "IMPS/P2A/252129128258/Suresh Babu/advance",
+     "reference": "N359019919",
+     "debit": 1512450,
+     "credit": 0,
+     "balance": 52419289,
+     "page": 1
+    },
+    {
+     "date": "2026-11-06",
+     "description": "UPI/546251231974/Paid to Jasmine Florists for packing material",
+     "reference": "UPI51231974",
+     "debit": 667075,
+     "credit": 0,
+     "balance": 51752214,
+     "page": 1
+    },
+    {
+     "date": "2026-11-07",
+     "description": "POS 1621 Shree Plastics Warangal",
+     "reference": "",
+     "debit": 149554,
+     "credit": 0,
+     "balance": 51602660,
+     "page": 1
+    },
+    {
+     "date": "2026-11-07",
+     "description": "POS 9873 Nova Tech Services Guntur",
+     "reference": "",
+     "debit": 835680,
+     "credit": 0,
+     "balance": 50766980,
+     "page": 1
+    },
+    {
+     "date": "2026-11-08",
+     "description": "ATM CASH WITHDRAWAL NELLORE ATM 51",
+     "reference": "",
+     "debit": 200000,
+     "credit": 0,
+     "balance": 50566980,
+     "page": 1
+    },
+    {
+     "date": "2026-11-08",
+     "description": "ACH DR SAMPLE FINANCE LTD LOAN EMI NOV 2026",
+     "reference": "N784120783",
+     "debit": 3228700,
+     "credit": 0,
+     "balance": 47338280,
+     "page": 1
+    },
+    {
+     "date": "2026-11-09",
+     "description": "GST PAYMENT CHALLAN CPIN 2600003038 NOV 2026",
+     "reference": "N466430563",
+     "debit": 6889400,
+     "credit": 0,
+     "balance": 40448880,
+     "page": 1
+    },
+    {
+     "date": "2026-11-09",
+     "description": "SALARY NOV 2026 STAFF SURESH BABU",
+     "reference": "N564344482",
+     "debit": 2370129,
+     "credit": 0,
+     "balance": 38078751,
+     "page": 1
+    },
+    {
+     "date": "2026-11-11",
+     "description": "CHQ PAID 000864 Vasavi Steel Works",
+     "reference": "000864",
+     "debit": 10053950,
+     "credit": 0,
+     "balance": 28024801,
+     "page": 1
+    },
+    {
+     "date": "2026-11-11",
+     "description": "CHQ DEPOSIT 000680 CLEARING Hilltop Rice Mill",
+     "reference": "000680",
+     "debit": 0,
+     "credit": 2869614,
+     "balance": 30894415,
+     "page": 1
+    },
+    {
+     "date": "2026-11-12",
+     "description": "ACH DR SAMPLE FINANCE LTD LOAN EMI NOV 2026",
+     "reference": "N429850403",
+     "debit": 2358250,
+     "credit": 0,
+     "balance": 28536165,
+     "page": 1
+    },
+    {
+     "date": "2026-11-12",
+     "description": "ATM CASH WITHDRAWAL KARIMNAGAR ATM 46",
+     "reference": "",
+     "debit": 2000000,
+     "credit": 0,
+     "balance": 26536165,
+     "page": 1
+    },
+    {
+     "date": "2026-11-12",
+     "description": "UPI/825173820005/Silver Oak Interiors/Payment received for printing job",
+     "reference": "UPI73820005",
+     "debit": 0,
+     "credit": 4067850,
+     "balance": 30604015,
+     "page": 1
+    },
+    {
+     "date": "2026-11-13",
+     "description": "CASH DEPOSIT BY SELF AT GUNTUR BRANCH",
+     "reference": "",
+     "debit": 0,
+     "credit": 5289500,
+     "balance": 35893515,
+     "page": 1
+    },
+    {
+     "date": "2026-11-13",
+     "description": "ELECTRICITY BILL PAYMENT CONSUMER 9011317045 VIA BBPS",
+     "reference": "N994466728",
+     "debit": 842000,
+     "credit": 0,
+     "balance": 35051515,
+     "page": 2
+    },
+    {
+     "date": "2026-11-14",
+     "description": "SALARY NOV 2026 STAFF SURESH BABU",
+     "reference": "N968276747",
+     "debit": 2371800,
+     "credit": 0,
+     "balance": 32679715,
+     "page": 2
+    },
+    {
+     "date": "2026-11-14",
+     "description": "CHQ DEPOSIT 000101 CLEARING Classic Printers",
+     "reference": "000101",
+     "debit": 0,
+     "credit": 15329900,
+     "balance": 48009615,
+     "page": 2
+    },
+    {
+     "date": "2026-11-15",
+     "description": "CASH DEPOSIT BY SELF AT KARIMNAGAR BRANCH",
+     "reference": "",
+     "debit": 0,
+     "credit": 11375500,
+     "balance": 59385115,
+     "page": 2
+    },
+    {
+     "date": "2026-11-15",
+     "description": "ACH DR SAMPLE FINANCE LTD LOAN EMI NOV 2026",
+     "reference": "N954894069",
+     "debit": 3198650,
+     "credit": 0,
+     "balance": 56186465,
+     "page": 2
+    },
+    {
+     "date": "2026-11-15",
+     "description": "CASH DEPOSIT BY SELF AT WARANGAL BRANCH",
+     "reference": "",
+     "debit": 0,
+     "credit": 2708400,
+     "balance": 58894865,
+     "page": 2
+    },
+    {
+     "date": "2026-11-16",
+     "description": "POS 8789 Kiran Electricals Hyderabad",
+     "reference": "",
+     "debit": 1060950,
+     "credit": 0,
+     "balance": 57833915,
+     "page": 2
+    },
+    {
+     "date": "2026-11-16",
+     "description": "GST PAYMENT CHALLAN CPIN 2600006502 NOV 2026",
+     "reference": "N462201721",
+     "debit": 1669700,
+     "credit": 0,
+     "balance": 56164215,
+     "page": 2
+    },
+    {
+     "date": "2026-11-17",
+     "description": "UPI/349956309297/Sri Venkata Hardware/Payment received for advance for order",
+     "reference": "UPI56309297",
+     "debit": 0,
+     "credit": 887550,
+     "balance": 57051765,
+     "page": 2
+    },
+    {
+     "date": "2026-11-17",
+     "description": "SMS ALERT CHARGES FOR THE QUARTER INCL GST",
+     "reference": "",
+     "debit": 2950,
+     "credit": 0,
+     "balance": 57048815,
+     "page": 2
+    },
+    {
+     "date": "2026-11-17",
+     "description": "IMPS/P2A/721105522975/Harpreet Singh/advance",
+     "reference": "N236188986",
+     "debit": 3745050,
+     "credit": 0,
+     "balance": 53303765,
+     "page": 2
+    },
+    {
+     "date": "2026-11-18",
+     "description": "ACH DR SAMPLE FINANCE LTD LOAN EMI NOV 2026",
+     "reference": "N628752133",
+     "debit": 2366347,
+     "credit": 0,
+     "balance": 50937418,
+     "page": 2
+    },
+    {
+     "date": "2026-11-19",
+     "description": "ATM CASH WITHDRAWAL KARIMNAGAR ATM 52",
+     "reference": "",
+     "debit": 2000000,
+     "credit": 0,
+     "balance": 48937418,
+     "page": 2
+    },
+    {
+     "date": "2026-11-20",
+     "description": "GST PAYMENT CHALLAN CPIN 2600005381 NOV 2026",
+     "reference": "N475697974",
+     "debit": 2759200,
+     "credit": 0,
+     "balance": 46178218,
+     "page": 2
+    },
+    {
+     "date": "2026-11-20",
+     "description": "CHQ PAID 000104 Nova Tech Services",
+     "reference": "000104",
+     "debit": 4079750,
+     "credit": 0,
+     "balance": 42098468,
+     "page": 2
+    },
+    {
+     "date": "2026-11-21",
+     "description": "SALARY NOV 2026 STAFF MOHAMMED IRFAN",
+     "reference": "N350411217",
+     "debit": 2015000,
+     "credit": 0,
+     "balance": 40083468,
+     "page": 2
+    },
+    {
+     "date": "2026-11-22",
+     "description": "SMS ALERT CHARGES FOR THE QUARTER INCL GST",
+     "reference": "",
+     "debit": 2950,
+     "credit": 0,
+     "balance": 40080518,
+     "page": 2
+    },
+    {
+     "date": "2026-11-22",
+     "description": "POS 4219 Hilltop Rice Mill Nellore",
+     "reference": "",
+     "debit": 421876,
+     "credit": 0,
+     "balance": 39658642,
+     "page": 2
+    },
+    {
+     "date": "2026-11-22",
+     "description": "UPI/970459832735/Coral Cold Storage/Payment received for transport charges",
+     "reference": "UPI59832735",
+     "debit": 0,
+     "credit": 1993900,
+     "balance": 41652542,
+     "page": 2
+    },
+    {
+     "date": "2026-11-22",
+     "description": "CASH DEPOSIT BY SELF AT NELLORE BRANCH",
+     "reference": "",
+     "debit": 0,
+     "credit": 11347900,
+     "balance": 53000442,
+     "page": 2
+    },
+    {
+     "date": "2026-11-22",
+     "description": "POS 7220 Hilltop Rice Mill Karimnagar",
+     "reference": "",
+     "debit": 869100,
+     "credit": 0,
+     "balance": 52131342,
+     "page": 2
+    },
+    {
+     "date": "2026-11-22",
+     "description": "SMS ALERT CHARGES FOR THE QUARTER INCL GST",
+     "reference": "",
+     "debit": 2950,
+     "credit": 0,
+     "balance": 52128392,
+     "page": 2
+    },
+    {
+     "date": "2026-11-22",
+     "description": "NEFT DR-SMPL0009138-Shree Plastics-BILL NO 5271",
+     "reference": "N136810682",
+     "debit": 25991350,
+     "credit": 0,
+     "balance": 26137042,
+     "page": 2
+    },
+    {
+     "date": "2026-11-23",
+     "description": "UPI/645422508939/Green Leaf Caterers/Payment received for advance for order",
+     "reference": "UPI22508939",
+     "debit": 0,
+     "credit": 2597050,
+     "balance": 28734092,
+     "page": 2
+    },
+    {
+     "date": "2026-11-26",
+     "description": "UPI/657688872263/Om Sai Packaging/Payment received for spare parts",
+     "reference": "UPI88872263",
+     "debit": 0,
+     "credit": 2521500,
+     "balance": 31255592,
+     "page": 2
+    },
+    {
+     "date": "2026-11-26",
+     "description": "IMPS/P2A/666075037677/Anitha Reddy/advance",
+     "reference": "N901775634",
+     "debit": 2780000,
+     "credit": 0,
+     "balance": 28475592,
+     "page": 2
+    },
+    {
+     "date": "2026-11-27",
+     "description": "ELECTRICITY BILL PAYMENT CONSUMER 1182611758 VIA BBPS",
+     "reference": "N967290190",
+     "debit": 611009,
+     "credit": 0,
+     "balance": 27864583,
+     "page": 2
+    },
+    {
+     "date": "2026-11-27",
+     "description": "ELECTRICITY BILL PAYMENT CONSUMER 5230904649 VIA BBPS",
+     "reference": "N993580882",
+     "debit": 1469000,
+     "credit": 0,
+     "balance": 26395583,
+     "page": 3
+    },
+    {
+     "date": "2026-11-27",
+     "description": "POS 1169 Hilltop Rice Mill Khammam",
+     "reference": "",
+     "debit": 497650,
+     "credit": 0,
+     "balance": 25897933,
+     "page": 3
+    },
+    {
+     "date": "2026-11-27",
+     "description": "CHQ DEPOSIT 000381 CLEARING Blue Hill Logistics",
+     "reference": "000381",
+     "debit": 0,
+     "credit": 12376100,
+     "balance": 38274033,
+     "page": 3
+    },
+    {
+     "date": "2026-11-28",
+     "description": "SMS ALERT CHARGES FOR THE QUARTER INCL GST",
+     "reference": "",
+     "debit": 1770,
+     "credit": 0,
+     "balance": 38272263,
+     "page": 3
+    },
+    {
+     "date": "2026-11-29",
+     "description": "UPI/291596882548/Paid to Saffron Spice Traders for raw stock",
+     "reference": "UPI96882548",
+     "debit": 2449500,
+     "credit": 0,
+     "balance": 35822763,
+     "page": 3
+    },
+    {
+     "date": "2026-11-30",
+     "description": "ACH DR SAMPLE FINANCE LTD LOAN EMI NOV 2026",
+     "reference": "N438422338",
+     "debit": 3963650,
+     "credit": 0,
+     "balance": 31859113,
+     "page": 3
+    },
+    {
+     "date": "2026-11-30",
+     "description": "POS 3686 Saffron Spice Traders Secunderabad",
+     "reference": "",
+     "debit": 872750,
+     "credit": 0,
+     "balance": 30986363,
+     "page": 3
+    },
+    {
+     "date": "2026-11-30",
+     "description": "INTEREST CREDITED FOR THE PERIOD",
+     "reference": "",
+     "debit": 0,
+     "credit": 2986,
+     "balance": 30989349,
+     "page": 3
+    }
+   ],
+   "planted": [],
+   "split_rows": 2,
+   "date_format": "%d/%m/%Y",
+   "sha256": "dd0440d2824d5c9619f04646badc1727a14c1a0faabc7892e150def513733581"
+  },
+  {
+   "file": "monsoon_2026-10_locked.pdf",
+   "layout": "monsoon",
+   "bank": "Monsoon Sample Bank",
+   "holder": "Ravi Kumar Rao (sample)",
+   "account": "XXXXXX0938",
+   "password": "RAVI1507",
+   "opening": 8340615,
+   "closing": 9397228,
+   "pages": 2,
+   "rows": [
+    {
+     "date": "2026-10-01",
+     "description": "UPI/278039827342/Green Leaf Caterers/Payment received for raw stock",
+     "reference": "UPI39827342",
+     "debit": 0,
+     "credit": 3697600,
+     "balance": 12038215,
+     "page": 1
+    },
+    {
+     "date": "2026-10-01",
+     "description": "NEFT DR-SMPL0007799-Coral Cold Storage-BILL NO 2222",
+     "reference": "N937797098",
+     "debit": 3087027,
+     "credit": 0,
+     "balance": 8951188,
+     "page": 1
+    },
+    {
+     "date": "2026-10-02",
+     "description": "SMS ALERT CHARGES FOR THE QUARTER INCL GST",
+     "reference": "",
+     "debit": 1770,
+     "credit": 0,
+     "balance": 8949418,
+     "page": 1
+    },
+    {
+     "date": "2026-10-02",
+     "description": "CHQ DEPOSIT 000396 CLEARING Jasmine Florists",
+     "reference": "000396",
+     "debit": 0,
+     "credit": 8465200,
+     "balance": 17414618,
+     "page": 1
+    },
+    {
+     "date": "2026-10-03",
+     "description": "CHQ PAID 000228 Coral Cold Storage",
+     "reference": "000228",
+     "debit": 8291000,
+     "credit": 0,
+     "balance": 9123618,
+     "page": 1
+    },
+    {
+     "date": "2026-10-05",
+     "description": "ATM CASH WITHDRAWAL WARANGAL ATM 54",
+     "reference": "",
+     "debit": 1000000,
+     "credit": 0,
+     "balance": 8123618,
+     "page": 1
+    },
+    {
+     "date": "2026-10-06",
+     "description": "ACH DR SAMPLE FINANCE LTD LOAN EMI OCT 2026",
+     "reference": "N139403497",
+     "debit": 4014700,
+     "credit": 0,
+     "balance": 4108918,
+     "page": 1
+    },
+    {
+     "date": "2026-10-06",
+     "description": "NEFT CR-SMPL0072704-Hilltop Rice Mill-ADVANCE RECEIVED",
+     "reference": "N964664725",
+     "debit": 0,
+     "credit": 5000000,
+     "balance": 9108918,
+     "page": 1
+    },
+    {
+     "date": "2026-10-07",
+     "description": "UPI/372384898940/Pooja Medical Hall/Payment received for packing material",
+     "reference": "UPI84898940",
+     "debit": 0,
+     "credit": 1198200,
+     "balance": 10307118,
+     "page": 1
+    },
+    {
+     "date": "2026-10-08",
+     "description": "ACH DR SAMPLE FINANCE LTD LOAN EMI OCT 2026",
+     "reference": "N664388552",
+     "debit": 4187500,
+     "credit": 0,
+     "balance": 6119618,
+     "page": 1
+    },
+    {
+     "date": "2026-10-08",
+     "description": "SMS ALERT CHARGES FOR THE QUARTER INCL GST",
+     "reference": "",
+     "debit": 2950,
+     "credit": 0,
+     "balance": 6116668,
+     "page": 1
+    },
+    {
+     "date": "2026-10-08",
+     "description": "NEFT CR-SMPL0000267-Classic Printers-INVOICE 832/OCT",
+     "reference": "N125233644",
+     "debit": 0,
+     "credit": 4665800,
+     "balance": 10782468,
+     "page": 1
+    },
+    {
+     "date": "2026-10-10",
+     "description": "UPI/204784149166/Paid to Orbit Courier Point for catering order",
+     "reference": "UPI84149166",
+     "debit": 626750,
+     "credit": 0,
+     "balance": 10155718,
+     "page": 1
+    },
+    {
+     "date": "2026-10-11",
+     "description": "ATM CASH WITHDRAWAL KARIMNAGAR ATM 60",
+     "reference": "",
+     "debit": 2000000,
+     "credit": 0,
+     "balance": 8155718,
+     "page": 1
+    },
+    {
+     "date": "2026-10-12",
+     "description": "SALARY OCT 2026 STAFF MOHAMMED IRFAN",
+     "reference": "N690596678",
+     "debit": 1551378,
+     "credit": 0,
+     "balance": 6604340,
+     "page": 1
+    },
+    {
+     "date": "2026-10-14",
+     "description": "NEFT CR-SMPL0006619-Lakshmi Agencies-INVOICE 974/OCT",
+     "reference": "N863953992",
+     "debit": 0,
+     "credit": 4258133,
+     "balance": 10862473,
+     "page": 1
+    },
+    {
+     "date": "2026-10-14",
+     "description": "IMPS/P2A/653267388624/Kavya Sharma/advance",
+     "reference": "N962293629",
+     "debit": 3800163,
+     "credit": 0,
+     "balance": 7062310,
+     "page": 1
+    },
+    {
+     "date": "2026-10-14",
+     "description": "CHQ PAID 000318 Jasmine Florists",
+     "reference": "000318",
+     "debit": 4622390,
+     "credit": 0,
+     "balance": 2439920,
+     "page": 1
+    },
+    {
+     "date": "2026-10-14",
+     "description": "NEFT CR-SMPL0689921-Pooja Medical Hall-ADVANCE RECEIVED",
+     "reference": "N215541254",
+     "debit": 0,
+     "credit": 5000000,
+     "balance": 7439920,
+     "page": 1
+    },
+    {
+     "date": "2026-10-14",
+     "description": "CASH DEPOSIT BY SELF AT HYDERABAD BRANCH",
+     "reference": "",
+     "debit": 0,
+     "credit": 11025400,
+     "balance": 18465320,
+     "page": 1
+    },
+    {
+     "date": "2026-10-15",
+     "description": "ELECTRICITY BILL PAYMENT CONSUMER 7129110302 VIA BBPS",
+     "reference": "N956434956",
+     "debit": 924750,
+     "credit": 0,
+     "balance": 17540570,
+     "page": 1
+    },
+    {
+     "date": "2026-10-16",
+     "description": "ATM CASH WITHDRAWAL SECUNDERABAD ATM 87",
+     "reference": "",
+     "debit": 500000,
+     "credit": 0,
+     "balance": 17040570,
+     "page": 1
+    },
+    {
+     "date": "2026-10-16",
+     "description": "CASH DEPOSIT BY SELF AT KARIMNAGAR BRANCH",
+     "reference": "",
+     "debit": 0,
+     "credit": 8520350,
+     "balance": 25560920,
+     "page": 1
+    },
+    {
+     "date": "2026-10-16",
+     "description": "SALARY OCT 2026 STAFF MOHAMMED IRFAN",
+     "reference": "N256145180",
+     "debit": 1697100,
+     "credit": 0,
+     "balance": 23863820,
+     "page": 1
+    },
+    {
+     "date": "2026-10-17",
+     "description": "NEFT CR-SMPL0001873-Om Sai Packaging-INVOICE 820/OCT",
+     "reference": "N565223936",
+     "debit": 0,
+     "credit": 3897700,
+     "balance": 27761520,
+     "page": 2
+    },
+    {
+     "date": "2026-10-17",
+     "description": "IMPS/P2A/271657793682/Kavya Sharma/advance",
+     "reference": "N831393443",
+     "debit": 3522900,
+     "credit": 0,
+     "balance": 24238620,
+     "page": 2
+    },
+    {
+     "date": "2026-10-17",
+     "description": "CHQ DEPOSIT 000632 CLEARING Silver Oak Interiors",
+     "reference": "000632",
+     "debit": 0,
+     "credit": 18952300,
+     "balance": 43190920,
+     "page": 2
+    },
+    {
+     "date": "2026-10-18",
+     "description": "POS 7024 Silver Oak Interiors Secunderabad",
+     "reference": "",
+     "debit": 61110,
+     "credit": 0,
+     "balance": 43129810,
+     "page": 2
+    },
+    {
+     "date": "2026-10-19",
+     "description": "CHQ PAID 000152 Lakshmi Agencies",
+     "reference": "000152",
+     "debit": 2038800,
+     "credit": 0,
+     "balance": 41091010,
+     "page": 2
+    },
+    {
+     "date": "2026-10-20",
+     "description": "SMS ALERT CHARGES FOR THE QUARTER INCL GST",
+     "reference": "",
+     "debit": 2950,
+     "credit": 0,
+     "balance": 41088060,
+     "page": 2
+    },
+    {
+     "date": "2026-10-21",
+     "description": "NEFT DR-SMPL0006702-Lakshmi Agencies-BILL NO 4688",
+     "reference": "N717282017",
+     "debit": 8162600,
+     "credit": 0,
+     "balance": 32925460,
+     "page": 2
+    },
+    {
+     "date": "2026-10-23",
+     "description": "ELECTRICITY BILL PAYMENT CONSUMER 7405487189 VIA BBPS",
+     "reference": "N829311846",
+     "debit": 1257500,
+     "credit": 0,
+     "balance": 31667960,
+     "page": 2
+    },
+    {
+     "date": "2026-10-23",
+     "description": "NEFT CR-SMPL0001263-Sri Venkata Hardware-INVOICE 624/OCT",
+     "reference": "N205390784",
+     "debit": 0,
+     "credit": 3687500,
+     "balance": 35355460,
+     "page": 2
+    },
+    {
+     "date": "2026-10-24",
+     "description": "POS 7544 Lakshmi Agencies Hyderabad",
+     "reference": "",
+     "debit": 289100,
+     "credit": 0,
+     "balance": 35066360,
+     "page": 2
+    },
+    {
+     "date": "2026-10-25",
+     "description": "SALARY OCT 2026 STAFF JOSEPH MATHEW",
+     "reference": "N663263510",
+     "debit": 2787600,
+     "credit": 0,
+     "balance": 32278760,
+     "page": 2
+    },
+    {
+     "date": "2026-10-25",
+     "description": "ACH DR SAMPLE FINANCE LTD LOAN EMI OCT 2026",
+     "reference": "N286932191",
+     "debit": 1868900,
+     "credit": 0,
+     "balance": 30409860,
+     "page": 2
+    },
+    {
+     "date": "2026-10-26",
+     "description": "NEFT DR-SMPL0004680-Coral Cold Storage-BILL NO 9736",
+     "reference": "N748101888",
+     "debit": 1964650,
+     "credit": 0,
+     "balance": 28445210,
+     "page": 2
+    },
+    {
+     "date": "2026-10-26",
+     "description": "GST PAYMENT CHALLAN CPIN 2600002940 OCT 2026",
+     "reference": "N126850858",
+     "debit": 5830300,
+     "credit": 0,
+     "balance": 22614910,
+     "page": 2
+    },
+    {
+     "date": "2026-10-26",
+     "description": "CHQ PAID 000293 Jasmine Florists",
+     "reference": "000293",
+     "debit": 10965600,
+     "credit": 0,
+     "balance": 11649310,
+     "page": 2
+    },
+    {
+     "date": "2026-10-26",
+     "description": "ELECTRICITY BILL PAYMENT CONSUMER 1459740788 VIA BBPS",
+     "reference": "N671771354",
+     "debit": 1363600,
+     "credit": 0,
+     "balance": 10285710,
+     "page": 2
+    },
+    {
+     "date": "2026-10-27",
+     "description": "POS 4125 Meena Textiles Nellore",
+     "reference": "",
+     "debit": 1096200,
+     "credit": 0,
+     "balance": 9189510,
+     "page": 2
+    },
+    {
+     "date": "2026-10-29",
+     "description": "CHQ PAID 000880 Pooja Medical Hall",
+     "reference": "000880",
+     "debit": 6813300,
+     "credit": 0,
+     "balance": 2376210,
+     "page": 2
+    },
+    {
+     "date": "2026-10-30",
+     "description": "CASH DEPOSIT BY SELF AT KARIMNAGAR BRANCH",
+     "reference": "",
+     "debit": 0,
+     "credit": 4230100,
+     "balance": 6606310,
+     "page": 2
+    },
+    {
+     "date": "2026-10-30",
+     "description": "SALARY OCT 2026 STAFF RAMESH NAIDU",
+     "reference": "N694139774",
+     "debit": 2982100,
+     "credit": 0,
+     "balance": 3624210,
+     "page": 2
+    },
+    {
+     "date": "2026-10-31",
+     "description": "NEFT CR-SMPL0907305-Patel Stationers-ADVANCE RECEIVED",
+     "reference": "N906696429",
+     "debit": 0,
+     "credit": 6771200,
+     "balance": 10395410,
+     "page": 2
+    },
+    {
+     "date": "2026-10-31",
+     "description": "ATM CASH WITHDRAWAL KHAMMAM ATM 19",
+     "reference": "",
+     "debit": 1000000,
+     "credit": 0,
+     "balance": 9395410,
+     "page": 2
+    },
+    {
+     "date": "2026-10-31",
+     "description": "INTEREST CREDITED FOR THE PERIOD",
+     "reference": "",
+     "debit": 0,
+     "credit": 1818,
+     "balance": 9397228,
+     "page": 2
+    }
+   ],
+   "planted": [],
+   "split_rows": 0,
+   "date_format": "%d-%b-%Y",
+   "sha256": "3dde7ef4e3d25fb6696d480c37b0adbfc57c549c9c766cbd285624bb184d679d"
+  },
+  {
+   "file": "neem_2026-10.pdf",
+   "layout": "neem",
+   "bank": "Neem Tree Sample Bank",
+   "holder": "Sunrise Tiffin Centre (sample)",
+   "account": "XXXXXXX2265",
+   "password": "",
+   "opening": 51273000,
+   "closing": 21756260,
+   "pages": 2,
+   "rows": [
+    {
+     "date": "2026-10-01",
+     "description": "ELECTRICITY BILL PAYMENT CONSUMER 2616677559 VIA BBPS",
+     "reference": "N192462928",
+     "debit": 1587400,
+     "credit": 0,
+     "balance": 49685600,
+     "page": 1
+    },
+    {
+     "date": "2026-10-01",
+     "description": "IMPS/P2A/423565699356/Farida Begum/advance",
+     "reference": "N458997823",
+     "debit": 3947950,
+     "credit": 0,
+     "balance": 45737650,
+     "page": 1
+    },
+    {
+     "date": "2026-10-02",
+     "description": "CHQ PAID 000859 Blue Hill Logistics",
+     "reference": "000859",
+     "debit": 9641000,
+     "credit": 0,
+     "balance": 36096650,
+     "page": 1
+    },
+    {
+     "date": "2026-10-02",
+     "description": "IMPS/P2A/225399701652/Suresh Babu/advance",
+     "reference": "N588337831",
+     "debit": 1527750,
+     "credit": 0,
+     "balance": 34568900,
+     "page": 1
+    },
+    {
+     "date": "2026-10-02",
+     "description": "ACH DR SAMPLE FINANCE LTD LOAN EMI OCT 2026",
+     "reference": "N228118060",
+     "debit": 2436000,
+     "credit": 0,
+     "balance": 32132900,
+     "page": 1
+    },
+    {
+     "date": "2026-10-03",
+     "description": "ATM CASH WITHDRAWAL HYDERABAD ATM 88",
+     "reference": "",
+     "debit": 2000000,
+     "credit": 0,
+     "balance": 30132900,
+     "page": 1
+    },
+    {
+     "date": "2026-10-04",
+     "description": "POS 1402 Lakshmi Agencies Khammam",
+     "reference": "",
+     "debit": 447350,
+     "credit": 0,
+     "balance": 29685550,
+     "page": 1
+    },
+    {
+     "date": "2026-10-04",
+     "description": "NEFT CR-SMPL0009646-Shree Plastics-INVOICE 146/OCT",
+     "reference": "N241888948",
+     "debit": 0,
+     "credit": 2836473,
+     "balance": 32522023,
+     "page": 1
+    },
+    {
+     "date": "2026-10-04",
+     "description": "CHQ PAID 000712 Silver Oak Interiors",
+     "reference": "000712",
+     "debit": 7529268,
+     "credit": 0,
+     "balance": 24992755,
+     "page": 1
+    },
+    {
+     "date": "2026-10-05",
+     "description": "ELECTRICITY BILL PAYMENT CONSUMER 7300274589 VIA BBPS",
+     "reference": "N243490831",
+     "debit": 1367516,
+     "credit": 0,
+     "balance": 23625239,
+     "page": 1
+    },
+    {
+     "date": "2026-10-05",
+     "description": "ACH DR SAMPLE FINANCE LTD LOAN EMI OCT 2026",
+     "reference": "N227571946",
+     "debit": 3192200,
+     "credit": 0,
+     "balance": 20433039,
+     "page": 1
+    },
+    {
+     "date": "2026-10-05",
+     "description": "NEFT DR-SMPL0005129-Nova Tech Services-BILL NO 5414",
+     "reference": "N889318725",
+     "debit": 995450,
+     "credit": 0,
+     "balance": 19437589,
+     "page": 1
+    },
+    {
+     "date": "2026-10-05",
+     "description": "UPI/588843029358/Silver Oak Interiors/Payment received for catering order",
+     "reference": "UPI43029358",
+     "debit": 0,
+     "credit": 2597500,
+     "balance": 22035089,
+     "page": 1
+    },
+    {
+     "date": "2026-10-05",
+     "description": "NEFT CR-SMPL0980864-Patel Stationers-ADVANCE RECEIVED",
+     "reference": "N806788068",
+     "debit": 0,
+     "credit": 24570450,
+     "balance": 46605539,
+     "page": 1
+    },
+    {
+     "date": "2026-10-07",
+     "description": "CHQ DEPOSIT 000852 CLEARING Meena Textiles",
+     "reference": "000852",
+     "debit": 0,
+     "credit": 1646200,
+     "balance": 48251739,
+     "page": 1
+    },
+    {
+     "date": "2026-10-07",
+     "description": "SMS ALERT CHARGES FOR THE QUARTER INCL GST",
+     "reference": "",
+     "debit": 1770,
+     "credit": 0,
+     "balance": 48249969,
+     "page": 1
+    },
+    {
+     "date": "2026-10-07",
+     "description": "UPI/643495650506/Saffron Spice Traders/Payment received for raw stock",
+     "reference": "UPI95650506",
+     "debit": 0,
+     "credit": 2085750,
+     "balance": 50335719,
+     "page": 1
+    },
+    {
+     "date": "2026-10-07",
+     "description": "NEFT DR-SMPL0003597-Patel Stationers-BILL NO 7728",
+     "reference": "N151842524",
+     "debit": 7978600,
+     "credit": 0,
+     "balance": 42357119,
+     "page": 1
+    },
+    {
+     "date": "2026-10-07",
+     "description": "NEFT DR-SMPL0009100-Pooja Medical Hall-BILL NO 9055",
+     "reference": "N916341226",
+     "debit": 23209300,
+     "credit": 0,
+     "balance": 19147819,
+     "page": 1
+    },
+    {
+     "date": "2026-10-08",
+     "description": "CHQ PAID 000145 Anand Dairy Farm",
+     "reference": "000145",
+     "debit": 1804750,
+     "credit": 0,
+     "balance": 17343069,
+     "page": 1
+    },
+    {
+     "date": "2026-10-08",
+     "description": "ELECTRICITY BILL PAYMENT CONSUMER 8085940199 VIA BBPS",
+     "reference": "N352488747",
+     "debit": 702950,
+     "credit": 0,
+     "balance": 16640119,
+     "page": 1
+    },
+    {
+     "date": "2026-10-08",
+     "description": "NEFT DR-SMPL0006475-Lakshmi Agencies-BILL NO 1950",
+     "reference": "N834617063",
+     "debit": 6348150,
+     "credit": 0,
+     "balance": 10291969,
+     "page": 1
+    },
+    {
+     "date": "2026-10-11",
+     "description": "POS 2489 Nova Tech Services Guntur",
+     "reference": "",
+     "debit": 773100,
+     "credit": 0,
+     "balance": 9518869,
+     "page": 1
+    },
+    {
+     "date": "2026-10-11",
+     "description": "ATM CASH WITHDRAWAL WARANGAL ATM 53",
+     "reference": "",
+     "debit": 2000000,
+     "credit": 0,
+     "balance": 7581869,
+     "page": 1
+    },
+    {
+     "date": "2026-10-12",
+     "description": "ACH DR SAMPLE FINANCE LTD LOAN EMI OCT 2026",
+     "reference": "N342778057",
+     "debit": 2651700,
+     "credit": 0,
+     "balance": 4867169,
+     "page": 1
+    },
+    {
+     "date": "2026-10-13",
+     "description": "UPI/977606547699/Paid to Classic Printers for catering order",
+     "reference": "UPI06547699",
+     "debit": 1790950,
+     "credit": 0,
+     "balance": 3076219,
+     "page": 1
+    },
+    {
+     "date": "2026-10-13",
+     "description": "ATM CASH WITHDRAWAL KHAMMAM ATM 50",
+     "reference": "",
+     "debit": 1000000,
+     "credit": 0,
+     "balance": 2076219,
+     "page": 1
+    },
+    {
+     "date": "2026-10-13",
+     "description": "NEFT CR-SMPL0571392-Classic Printers-ADVANCE RECEIVED",
+     "reference": "N944869038",
+     "debit": 0,
+     "credit": 5000000,
+     "balance": 7076219,
+     "page": 1
+    },
+    {
+     "date": "2026-10-14",
+     "description": "ACH DR SAMPLE FINANCE LTD LOAN EMI OCT 2026",
+     "reference": "N758662270",
+     "debit": 2351100,
+     "credit": 0,
+     "balance": 4725119,
+     "page": 1
+    },
+    {
+     "date": "2026-10-14",
+     "description": "NEFT CR-SMPL0840137-Nova Tech Services-ADVANCE RECEIVED",
+     "reference": "N623923037",
+     "debit": 0,
+     "credit": 9743500,
+     "balance": 14468619,
+     "page": 2
+    },
+    {
+     "date": "2026-10-15",
+     "description": "NEFT DR-SMPL0006192-Coral Cold Storage-BILL NO 3231",
+     "reference": "N618915685",
+     "debit": 4536300,
+     "credit": 0,
+     "balance": 9932319,
+     "page": 2
+    },
+    {
+     "date": "2026-10-16",
+     "description": "UPI/799678823213/Paid to Hilltop Rice Mill for transport charges",
+     "reference": "UPI78823213",
+     "debit": 1980700,
+     "credit": 0,
+     "balance": 7951619,
+     "page": 2
+    },
+    {
+     "date": "2026-10-17",
+     "description": "UPI/552562819154/Paid to Green Leaf Caterers for transport charges",
+     "reference": "UPI62819154",
+     "debit": 1375439,
+     "credit": 0,
+     "balance": 6576180,
+     "page": 2
+    },
+    {
+     "date": "2026-10-18",
+     "description": "CHQ PAID 000302 Classic Printers",
+     "reference": "000302",
+     "debit": 2921100,
+     "credit": 0,
+     "balance": 3655080,
+     "page": 2
+    },
+    {
+     "date": "2026-10-18",
+     "description": "NEFT CR-SMPL0261537-Silver Oak Interiors-ADVANCE RECEIVED",
+     "reference": "N607223460",
+     "debit": 0,
+     "credit": 5000000,
+     "balance": 8655080,
+     "page": 2
+    },
+    {
+     "date": "2026-10-19",
+     "description": "ACH DR SAMPLE FINANCE LTD LOAN EMI OCT 2026",
+     "reference": "N700873808",
+     "debit": 2589628,
+     "credit": 0,
+     "balance": 6065452,
+     "page": 2
+    },
+    {
+     "date": "2026-10-19",
+     "description": "ATM CASH WITHDRAWAL SECUNDERABAD ATM 68",
+     "reference": "",
+     "debit": 500000,
+     "credit": 0,
+     "balance": 5565452,
+     "page": 2
+    },
+    {
+     "date": "2026-10-20",
+     "description": "IMPS/P2A/475663361410/Farida Begum/advance",
+     "reference": "N869007750",
+     "debit": 2658050,
+     "credit": 0,
+     "balance": 2907402,
+     "page": 2
+    },
+    {
+     "date": "2026-10-22",
+     "description": "NEFT CR-SMPL0083644-Vasavi Steel Works-ADVANCE RECEIVED",
+     "reference": "N738223953",
+     "debit": 0,
+     "credit": 8577850,
+     "balance": 11485252,
+     "page": 2
+    },
+    {
+     "date": "2026-10-22",
+     "description": "UPI/533695643102/Orbit Courier Point/Payment received for packing material",
+     "reference": "UPI95643102",
+     "debit": 0,
+     "credit": 1926650,
+     "balance": 13411902,
+     "page": 2
+    },
+    {
+     "date": "2026-10-22",
+     "description": "CASH DEPOSIT BY SELF AT NIZAMABAD BRANCH",
+     "reference": "",
+     "debit": 0,
+     "credit": 5391550,
+     "balance": 18803452,
+     "page": 2
+    },
+    {
+     "date": "2026-10-23",
+     "description": "IMPS/P2A/126209649744/Harpreet Singh/advance",
+     "reference": "N525420419",
+     "debit": 2815150,
+     "credit": 0,
+     "balance": 15988302,
+     "page": 2
+    },
+    {
+     "date": "2026-10-24",
+     "description": "CASH DEPOSIT BY SELF AT SECUNDERABAD BRANCH",
+     "reference": "",
+     "debit": 0,
+     "credit": 8432500,
+     "balance": 24420802,
+     "page": 2
+    },
+    {
+     "date": "2026-10-24",
+     "description": "UPI/375533873618/Paid to Shree Plastics for transport charges",
+     "reference": "UPI33873618",
+     "debit": 1882000,
+     "credit": 0,
+     "balance": 22538802,
+     "page": 2
+    },
+    {
+     "date": "2026-10-24",
+     "description": "UPI/158880625149/Paid to Coral Cold Storage for spare parts",
+     "reference": "UPI80625149",
+     "debit": 2504350,
+     "credit": 0,
+     "balance": 20034452,
+     "page": 2
+    },
+    {
+     "date": "2026-10-25",
+     "description": "UPI/711805047330/Paid to Lakshmi Agencies for advance for order",
+     "reference": "UPI05047330",
+     "debit": 278800,
+     "credit": 0,
+     "balance": 19755652,
+     "page": 2
+    },
+    {
+     "date": "2026-10-25",
+     "description": "POS 7051 Sri Venkata Hardware Nellore",
+     "reference": "",
+     "debit": 1043100,
+     "credit": 0,
+     "balance": 18712552,
+     "page": 2
+    },
+    {
+     "date": "2026-10-25",
+     "description": "ACH DR SAMPLE FINANCE LTD LOAN EMI OCT 2026",
+     "reference": "N985815125",
+     "debit": 1876908,
+     "credit": 0,
+     "balance": 16835644,
+     "page": 2
+    },
+    {
+     "date": "2026-10-29",
+     "description": "CHQ DEPOSIT 000941 CLEARING Shree Plastics",
+     "reference": "000941",
+     "debit": 0,
+     "credit": 5310774,
+     "balance": 22146418,
+     "page": 2
+    },
+    {
+     "date": "2026-10-31",
+     "description": "IMPS/P2A/475731859718/Joseph Mathew/advance",
+     "reference": "N667645886",
+     "debit": 2112985,
+     "credit": 0,
+     "balance": 20033433,
+     "page": 2
+    },
+    {
+     "date": "2026-10-31",
+     "description": "NEFT CR-SMPL0006401-Silver Oak Interiors-INVOICE 469/OCT",
+     "reference": "N101912819",
+     "debit": 0,
+     "credit": 3182500,
+     "balance": 23215933,
+     "page": 2
+    },
+    {
+     "date": "2026-10-31",
+     "description": "SALARY OCT 2026 STAFF MOHAMMED IRFAN",
+     "reference": "N467099068",
+     "debit": 1462100,
+     "credit": 0,
+     "balance": 21753833,
+     "page": 2
+    },
+    {
+     "date": "2026-10-31",
+     "description": "INTEREST CREDITED FOR THE PERIOD",
+     "reference": "",
+     "debit": 0,
+     "credit": 2427,
+     "balance": 21756260,
+     "page": 2
+    }
+   ],
+   "planted": [
+    23
+   ],
+   "split_rows": 0,
+   "date_format": "%d-%m-%y",
+   "sha256": "6a1ccb593b606516d9d43e8391e477bf741bb9ea42dcb7408b8a98fc1d0314da"
+  },
+  {
+   "file": "kite_2026-10.pdf",
+   "layout": "kite",
+   "bank": "Kite Sample Bank",
+   "holder": "Ashoka Tailoring Works (sample)",
+   "account": "XXXXXXXXX7012",
+   "password": "",
+   "opening": 31820455,
+   "closing": 57309001,
+   "pages": 3,
+   "rows": [
+    {
+     "date": "2026-10-01",
+     "description": "SALARY OCT 2026 STAFF JOSEPH MATHEW",
+     "reference": "",
+     "debit": 1575400,
+     "credit": 0,
+     "balance": 30245055,
+     "page": 1
+    },
+    {
+     "date": "2026-10-01",
+     "description": "NEFT CR-SMPL0001040-Saffron Spice Traders-INVOICE 209/OCT",
+     "reference": "",
+     "debit": 0,
+     "credit": 2425700,
+     "balance": 32670755,
+     "page": 1
+    },
+    {
+     "date": "2026-10-02",
+     "description": "SALARY OCT 2026 STAFF KAVYA SHARMA",
+     "reference": "",
+     "debit": 2794800,
+     "credit": 0,
+     "balance": 29875955,
+     "page": 1
+    },
+    {
+     "date": "2026-10-02",
+     "description": "UPI/146025744168/Paid to Kiran Electricals for transport charges",
+     "reference": "",
+     "debit": 2375100,
+     "credit": 0,
+     "balance": 27500855,
+     "page": 1
+    },
+    {
+     "date": "2026-10-03",
+     "description": "NEFT DR-SMPL0001729-Pooja Medical Hall-BILL NO 4614",
+     "reference": "",
+     "debit": 5260450,
+     "credit": 0,
+     "balance": 22240405,
+     "page": 1
+    },
+    {
+     "date": "2026-10-04",
+     "description": "NEFT DR-SMPL0003565-Hilltop Rice Mill-BILL NO 5537",
+     "reference": "",
+     "debit": 4769550,
+     "credit": 0,
+     "balance": 17470855,
+     "page": 1
+    },
+    {
+     "date": "2026-10-05",
+     "description": "NEFT DR-SMPL0002791-Hilltop Rice Mill-BILL NO 3959",
+     "reference": "",
+     "debit": 3656000,
+     "credit": 0,
+     "balance": 13814855,
+     "page": 1
+    },
+    {
+     "date": "2026-10-05",
+     "description": "CASH DEPOSIT BY SELF AT WARANGAL BRANCH",
+     "reference": "",
+     "debit": 0,
+     "credit": 3606858,
+     "balance": 17421713,
+     "page": 1
+    },
+    {
+     "date": "2026-10-06",
+     "description": "UPI/745012097887/Blue Hill Logistics/Payment received for transport charges",
+     "reference": "",
+     "debit": 0,
+     "credit": 4723100,
+     "balance": 22144813,
+     "page": 1
+    },
+    {
+     "date": "2026-10-06",
+     "description": "GST PAYMENT CHALLAN CPIN 2600000786 OCT 2026",
+     "reference": "",
+     "debit": 5513950,
+     "credit": 0,
+     "balance": 16630863,
+     "page": 1
+    },
+    {
+     "date": "2026-10-07",
+     "description": "ELECTRICITY BILL PAYMENT CONSUMER 8329848878 VIA BBPS",
+     "reference": "",
+     "debit": 1515150,
+     "credit": 0,
+     "balance": 15115713,
+     "page": 1
+    },
+    {
+     "date": "2026-10-08",
+     "description": "NEFT CR-SMPL0007328-Coral Cold Storage-INVOICE 585/OCT",
+     "reference": "",
+     "debit": 0,
+     "credit": 2144950,
+     "balance": 17260663,
+     "page": 1
+    },
+    {
+     "date": "2026-10-08",
+     "description": "POS 4201 Orbit Courier Point Hyderabad",
+     "reference": "",
+     "debit": 705900,
+     "credit": 0,
+     "balance": 16554763,
+     "page": 1
+    },
+    {
+     "date": "2026-10-09",
+     "description": "GST PAYMENT CHALLAN CPIN 2600003734 OCT 2026",
+     "reference": "",
+     "debit": 6150400,
+     "credit": 0,
+     "balance": 10404363,
+     "page": 1
+    },
+    {
+     "date": "2026-10-09",
+     "description": "CHQ PAID 000785 Vasavi Steel Works",
+     "reference": "",
+     "debit": 7688300,
+     "credit": 0,
+     "balance": 2716063,
+     "page": 1
+    },
+    {
+     "date": "2026-10-10",
+     "description": "CHQ DEPOSIT 000066 CLEARING Nova Tech Services",
+     "reference": "",
+     "debit": 0,
+     "credit": 16385500,
+     "balance": 19101563,
+     "page": 1
+    },
+    {
+     "date": "2026-10-10",
+     "description": "POS 8191 Shree Plastics Karimnagar",
+     "reference": "",
+     "debit": 57400,
+     "credit": 0,
+     "balance": 19044163,
+     "page": 1
+    },
+    {
+     "date": "2026-10-11",
+     "description": "POS 7098 Classic Printers Secunderabad",
+     "reference": "",
+     "debit": 868800,
+     "credit": 0,
+     "balance": 18175363,
+     "page": 1
+    },
+    {
+     "date": "2026-10-11",
+     "description": "NEFT CR-SMPL0007591-Om Sai Packaging-INVOICE 191/OCT",
+     "reference": "",
+     "debit": 0,
+     "credit": 15758300,
+     "balance": 33933663,
+     "page": 1
+    },
+    {
+     "date": "2026-10-12",
+     "description": "SMS ALERT CHARGES FOR THE QUARTER INCL GST",
+     "reference": "",
+     "debit": 3540,
+     "credit": 0,
+     "balance": 33930123,
+     "page": 1
+    },
+    {
+     "date": "2026-10-13",
+     "description": "NEFT CR-SMPL0004585-Green Leaf Caterers-INVOICE 870/OCT",
+     "reference": "",
+     "debit": 0,
+     "credit": 8148250,
+     "balance": 42078373,
+     "page": 1
+    },
+    {
+     "date": "2026-10-13",
+     "description": "NEFT DR-SMPL0002743-Patel Stationers-BILL NO 1417",
+     "reference": "",
+     "debit": 4115900,
+     "credit": 0,
+     "balance": 37962473,
+     "page": 1
+    },
+    {
+     "date": "2026-10-13",
+     "description": "UPI/437467215419/Paid to Anand Dairy Farm for repair work",
+     "reference": "",
+     "debit": 526552,
+     "credit": 0,
+     "balance": 37435921,
+     "page": 1
+    },
+    {
+     "date": "2026-10-14",
+     "description": "ACH DR SAMPLE FINANCE LTD LOAN EMI OCT 2026",
+     "reference": "",
+     "debit": 3175900,
+     "credit": 0,
+     "balance": 34260021,
+     "page": 1
+    },
+    {
+     "date": "2026-10-15",
+     "description": "CHQ DEPOSIT 000432 CLEARING Lakshmi Agencies",
+     "reference": "",
+     "debit": 0,
+     "credit": 19589912,
+     "balance": 53849933,
+     "page": 2
+    },
+    {
+     "date": "2026-10-18",
+     "description": "UPI/988517773858/Paid to Jasmine Florists for raw stock",
+     "reference": "",
+     "debit": 2272500,
+     "credit": 0,
+     "balance": 51577433,
+     "page": 2
+    },
+    {
+     "date": "2026-10-19",
+     "description": "UPI/779262181044/Om Sai Packaging/Payment received for catering order",
+     "reference": "",
+     "debit": 0,
+     "credit": 4127000,
+     "balance": 55704433,
+     "page": 2
+    },
+    {
+     "date": "2026-10-19",
+     "description": "GST PAYMENT CHALLAN CPIN 2600003372 OCT 2026",
+     "reference": "",
+     "debit": 7712890,
+     "credit": 0,
+     "balance": 47991543,
+     "page": 2
+    },
+    {
+     "date": "2026-10-19",
+     "description": "SALARY OCT 2026 STAFF KAVYA SHARMA",
+     "reference": "",
+     "debit": 2201700,
+     "credit": 0,
+     "balance": 45789843,
+     "page": 2
+    },
+    {
+     "date": "2026-10-19",
+     "description": "ELECTRICITY BILL PAYMENT CONSUMER 1749740908 VIA BBPS",
+     "reference": "",
+     "debit": 634900,
+     "credit": 0,
+     "balance": 45154943,
+     "page": 2
+    },
+    {
+     "date": "2026-10-20",
+     "description": "SMS ALERT CHARGES FOR THE QUARTER INCL GST",
+     "reference": "",
+     "debit": 1770,
+     "credit": 0,
+     "balance": 45153173,
+     "page": 2
+    },
+    {
+     "date": "2026-10-21",
+     "description": "UPI/191478567009/Paid to Sri Venkata Hardware for repair work",
+     "reference": "",
+     "debit": 543000,
+     "credit": 0,
+     "balance": 44610173,
+     "page": 2
+    },
+    {
+     "date": "2026-10-22",
+     "description": "UPI/659839910231/Paid to Hilltop Rice Mill for repair work",
+     "reference": "",
+     "debit": 1377600,
+     "credit": 0,
+     "balance": 43232573,
+     "page": 2
+    },
+    {
+     "date": "2026-10-23",
+     "description": "UPI/589724223065/Paid to Coral Cold Storage for advance for order",
+     "reference": "",
+     "debit": 511650,
+     "credit": 0,
+     "balance": 42720923,
+     "page": 2
+    },
+    {
+     "date": "2026-10-23",
+     "description": "UPI/693184996036/Paid to Hilltop Rice Mill for transport charges",
+     "reference": "",
+     "debit": 964200,
+     "credit": 0,
+     "balance": 41756723,
+     "page": 2
+    },
+    {
+     "date": "2026-10-24",
+     "description": "ELECTRICITY BILL PAYMENT CONSUMER 7840042681 VIA BBPS",
+     "reference": "",
+     "debit": 1799900,
+     "credit": 0,
+     "balance": 39956823,
+     "page": 2
+    },
+    {
+     "date": "2026-10-24",
+     "description": "UPI/954774256697/Paid to Silver Oak Interiors for catering order",
+     "reference": "",
+     "debit": 1461300,
+     "credit": 0,
+     "balance": 38495523,
+     "page": 2
+    },
+    {
+     "date": "2026-10-24",
+     "description": "IMPS/P2A/534981772638/Farida Begum/advance",
+     "reference": "",
+     "debit": 3040400,
+     "credit": 0,
+     "balance": 35455123,
+     "page": 2
+    },
+    {
+     "date": "2026-10-24",
+     "description": "CASH DEPOSIT BY SELF AT WARANGAL BRANCH",
+     "reference": "",
+     "debit": 0,
+     "credit": 1999600,
+     "balance": 37454723,
+     "page": 2
+    },
+    {
+     "date": "2026-10-25",
+     "description": "CHQ DEPOSIT 000143 CLEARING Jasmine Florists",
+     "reference": "",
+     "debit": 0,
+     "credit": 13213800,
+     "balance": 50668523,
+     "page": 2
+    },
+    {
+     "date": "2026-10-25",
+     "description": "UPI/834688188906/Saffron Spice Traders/Payment received for raw stock",
+     "reference": "",
+     "debit": 0,
+     "credit": 2419085,
+     "balance": 53087608,
+     "page": 2
+    },
+    {
+     "date": "2026-10-26",
+     "description": "ATM CASH WITHDRAWAL GUNTUR ATM 57",
+     "reference": "",
+     "debit": 500000,
+     "credit": 0,
+     "balance": 52587608,
+     "page": 2
+    },
+    {
+     "date": "2026-10-27",
+     "description": "UPI/193674661700/Om Sai Packaging/Payment received for packing material",
+     "reference": "",
+     "debit": 0,
+     "credit": 4708300,
+     "balance": 57295908,
+     "page": 2
+    },
+    {
+     "date": "2026-10-27",
+     "description": "ACH DR SAMPLE FINANCE LTD LOAN EMI OCT 2026",
+     "reference": "",
+     "debit": 2102100,
+     "credit": 0,
+     "balance": 55193808,
+     "page": 2
+    },
+    {
+     "date": "2026-10-28",
+     "description": "SMS ALERT CHARGES FOR THE QUARTER INCL GST",
+     "reference": "",
+     "debit": 2950,
+     "credit": 0,
+     "balance": 55190858,
+     "page": 2
+    },
+    {
+     "date": "2026-10-28",
+     "description": "UPI/466798233812/Paid to Meena Textiles for printing job",
+     "reference": "",
+     "debit": 270500,
+     "credit": 0,
+     "balance": 54920358,
+     "page": 2
+    },
+    {
+     "date": "2026-10-29",
+     "description": "SMS ALERT CHARGES FOR THE QUARTER INCL GST",
+     "reference": "",
+     "debit": 2950,
+     "credit": 0,
+     "balance": 54917408,
+     "page": 2
+    },
+    {
+     "date": "2026-10-29",
+     "description": "CHQ DEPOSIT 000668 CLEARING Shree Plastics",
+     "reference": "",
+     "debit": 0,
+     "credit": 17128166,
+     "balance": 72045574,
+     "page": 2
+    },
+    {
+     "date": "2026-10-30",
+     "description": "POS 8406 Anand Dairy Farm Karimnagar",
+     "reference": "",
+     "debit": 1050500,
+     "credit": 0,
+     "balance": 70995074,
+     "page": 2
+    },
+    {
+     "date": "2026-10-31",
+     "description": "NEFT DR-SMPL0008376-Meena Textiles-BILL NO 2114",
+     "reference": "",
+     "debit": 13687500,
+     "credit": 0,
+     "balance": 57307574,
+     "page": 2
+    },
+    {
+     "date": "2026-10-31",
+     "description": "INTEREST CREDITED FOR THE PERIOD",
+     "reference": "",
+     "debit": 0,
+     "credit": 1427,
+     "balance": 57309001,
+     "page": 2
+    }
+   ],
+   "planted": [],
+   "split_rows": 1,
+   "date_format": "%d %b %Y",
+   "sha256": "832632d0d8cd69f655465029b6783f468f8697b9ca647486c127d35773f572f6"
+  }
+ ],
+ "scanned": [
+  "scanned_peacock_2026-10.pdf"
+ ]
+}

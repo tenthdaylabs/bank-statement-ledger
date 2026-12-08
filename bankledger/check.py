@@ -182,11 +182,20 @@ def prove(p: Parsed, prev_closing: int | None = None, prev_label: str = "", expe
         checks.append(_check("account", "Same account", "warn",
                              f"This statement is for an account ending {p.account_last4}, but this bank account "
                              f"was saved as ending {expected_last4}. Check that it is the right statement."))
-    if p.unread:
+    money_lines = [u for u in p.unread if u.get("kind") != "text"]
+    text_lines = [u for u in p.unread if u.get("kind") == "text"]
+    if money_lines:
         checks.append(_check("unread", "Every line with an amount was used", "warn",
-                             f"{len(p.unread)} line(s) with an amount under the headings were not read as rows: " +
-                             "; ".join(f"page {u['page']}: {u['text'][:70]}" for u in p.unread[:4]),
-                             lines=p.unread))
+                             f"{len(money_lines)} line(s) with an amount under the headings were not read as rows: " +
+                             "; ".join(f"page {u['page']}: {u['text'][:70]}" for u in money_lines[:4]),
+                             lines=money_lines))
+    if text_lines:
+        checks.append(_check("text_first", "Descriptions start on the row's own line", "warn",
+                             f"Description text comes before the first row ({text_lines[0]['text'][:60]}). This bank may "
+                             "print the amounts on the LAST line of each row. Version 0.1 joins the lines under a row "
+                             "to that row, so descriptions may sit one row off. Amounts and balances are still "
+                             "checked. Compare a few descriptions with the PDF before you use them.",
+                             lines=text_lines))
     no_date = [r.n for r in rows if not r.date]
     if no_date:
         checks.append(_check("dates", "Every row has a date", "fail",
