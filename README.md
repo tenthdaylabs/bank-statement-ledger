@@ -1,0 +1,230 @@
+# Bank statement ledger
+
+Turn bank statement PDFs into a ledger you can trust, in your browser, on your own computer. Drop in the PDFs the
+bank gives you (locked ones too), check once how this bank's columns were read, and get Excel, CSV and a Tally
+import file. Every statement comes with a proof: the opening balance plus credits minus debits must equal the
+closing balance, and every row's balance must follow from the row before it. When a row does not add up, you see
+it with a picture of that part of the page, and the export stops until you decide.
+
+For small businesses, bookkeepers, accountants and CA firms who turn statements into books every month, or a whole
+year of them at once for an audit or a loan file. Today that is typing, or a converter that drops or splits rows
+without telling you, and nobody finds out until the books do not reconcile.
+
+Everything stays on your computer. The app reads the files you give it and writes its own files in its data
+folder. It sends nothing anywhere, has no language model and needs no key. **It never sends, pays, deletes or
+changes anything.** The Tally file is written for you to import; the tool never posts into Tally.
+
+**What has been tested:** the reader has been run on invented statements in four made-up layouts, made by the
+sample maker in this repository, and on 100 more made the same way (numbers below). **It has not yet been run on a
+real bank's PDF.** Real banks will have layouts I did not make. When a statement does not tie out with the columns
+found, the column screen lets you fix them on the page, and the proof tells you whether the fix worked. If your
+bank's statement cannot be read, please open an issue with the layout described (no real data).
+
+**Version 0.1 reads PDFs with text in them** (the kind you download from net banking). It does not read scanned
+paper statements. A scanned PDF gets a plain message saying so.
+
+Last verified: 2026-12-08
+
+## Start it
+
+You need Python 3.10 or newer ([python.org](https://www.python.org/downloads/); on Windows tick "Add python.exe to
+PATH").
+
+**Double-click way (Windows):** download this repository (Code, Download ZIP), unzip it, double-click `run.bat`.
+The first start sets itself up (a minute or two), then your browser opens the app. Linux or macOS: `./run.sh`.
+
+**One command:**
+
+```
+pipx install git+https://github.com/tenthdaylabs/bank-statement-ledger
+bankledger app
+```
+
+**Container:** `docker compose up` in the repository folder, or
+`docker run --rm -p 127.0.0.1:8766:8766 -v "$PWD/bankledger-data:/data" bankledger` after
+`docker build -t bankledger .`, then open http://127.0.0.1:8766.
+
+The app opens at http://127.0.0.1:8766. Keep its window open while you work. Your accounts, layouts and statements
+are kept in the folder `bankledger-data` in your home folder (`bankledger app --data <folder>` to use another one,
+for example a drive that is backed up).
+
+New to it? Click **Try the sample statements**. It puts invented statements from four invented banks on your
+computer (one of them locked with the password `RAVI1507`, one with a planted wrong balance, one scanned) and says
+how to try the whole job with them.
+
+## The job, start to finish
+
+**Once per bank account: Add a bank account.** A name you will recognise, the bank, the last 4 digits of the
+account number (optional; you are warned if a statement is for another account), and the Tally ledger names: the
+bank ledger, and the ledger every entry goes against (Suspense A/c unless you choose another).
+
+**Drop in statements.** One month, or a year of them at once. A locked PDF asks for its password in the page. The
+password is used once to open the file and is never saved or written to a log.
+
+**The first statement from a bank: check the columns.** The app shows the real page as the bank printed it, with
+each column shaded and named: Date, Description, Reference, Debit, Credit (or one Amount column with Dr/Cr or
+brackets), Balance. If a column edge is in the wrong place, drag it. If a column is named wrong, pick the right
+name. If two columns were joined, split them; if one was split, join them. The rows read with these columns and
+whether they tie out update as you go, so you can see when it is right. Then save the layout.
+
+**Next month: nothing to set up.** A statement whose headings match a layout you approved is read straight away.
+If the bank changes its design, the app notices the headings are different and asks you to check the columns again.
+
+**The proof.** For each statement:
+
+- opening balance + credits - debits = worked out closing, next to the printed closing balance,
+- every row's running balance against the row before it,
+- printed totals of debits and credits, where the bank prints them,
+- balances carried forward and brought forward at page breaks, where the bank prints them,
+- whether this statement's opening balance is last month's closing balance (a missing statement shows here),
+- whether the account number on the statement ends in the digits you saved.
+
+Each statement gets one of three results. **Ties out**: every check agrees. **Does not tie out**: at least one check
+fails; the rows that fail are listed with a picture of that part of the page and a plain reason. **Partly checked**:
+nothing failed, but the statement does not print an opening or closing balance, so not everything could be proved.
+
+When one row fails, the next row tells you more. If the next row carries on from the balance this row should have
+had, the balance printed on this row is wrong (a typing slip, or a misread digit). If the next row carries on from
+the printed balance, an amount on this row is wrong or a row just before it is missing.
+
+**Review the rows.** All rows, or only the ones that fail. Click any row to see it on the page.
+
+**Export.** Excel, CSV, a Tally import file and a check report. A statement that does not tie out is not
+exported unless you switch on **Export with failures marked**; then every failing row says so in every file.
+
+**Past months.** Each account lists its statements by period, with the result, the opening and closing balance,
+and whether each one follows on from the one before. Open any of them to see the proof and export again.
+
+## What you get
+
+| File | What is in it |
+|---|---|
+| Excel (`..._ledger.xlsx`) | Sheet Ledger: date, description, reference, debit, credit, balance, page, check status. Amounts in lakh format. Sheet Check: the proof and every check |
+| CSV (`..._ledger.csv`) | The same columns; dates as 2026-10-31, amounts as 123456.78 |
+| Tally import file (`..._tally.xml`) | One Receipt voucher per credit and one Payment voucher per debit, between your bank ledger and the other ledger. Import it in Tally (Gateway of Tally, Import, Vouchers). The ledgers must already exist in Tally |
+| Check report (`..._check-report.html`) | The proof, every check, the failing rows with their pictures, and all rows. Opens in any browser and prints |
+
+Where it is kept: `bankledger-data/accounts/<account>/statements/<from>_<to>/`: a copy of the PDF as you gave it
+(still locked if it was), what was read from it, pictures of its pages, and the files you exported. Your own files
+are never changed.
+
+## How it reads a statement
+
+1. **Words with their positions** are taken out of the PDF (pdfplumber). Nothing is guessed from pictures.
+2. **The headings line** is found: a line that names a date, a balance and an amount column. Headings written on
+   two lines ("Withdrawal" over "Amt.") are joined. Each heading's meaning comes from a word list (Narration,
+   Particulars and Description are all descriptions; Withdrawal and Debit are money out; and so on).
+3. **Column edges** are placed in the widest gap between the headings where no number crosses. In a ruled table
+   the table's own lines are used.
+4. **Rows.** A row starts on a line with a money-in or money-out amount. Lines under it with only description text
+   belong to it, also across a page break. Balance brought forward, carried forward, opening and closing lines are
+   not rows; they are kept for the check. A row with no date of its own takes the date above it, or the date of its
+   merged date cell when the date column is ruled into cells.
+5. **The date format** is the one that reads the most dates in the Date column (31/10/2026, 31-Oct-2026,
+   31 Oct 2026, 31-10-26 and others; day first).
+6. **The proof** runs on whole paise, so there is no rounding.
+
+Steps 2, 3 and 5 make the first guess at a layout. A person checks it once, and from then on the same statement and
+layout always give the same rows.
+
+## What it never does
+
+- It never sends statement text, amounts or passwords anywhere. There is no language model in this version and no
+  network use at all.
+- It never stores a password. A locked PDF is opened once with the password you type, the words and page pictures
+  are taken out, and the password is dropped.
+- It never posts into Tally or any accounting system. It writes an import file; you import it.
+- It never changes or deletes the files you give it.
+- It never says a statement is right when it cannot prove it: no closing balance printed means "Partly checked".
+
+## Privacy
+
+Everything stays on your computer. The app listens on 127.0.0.1 only, answers only requests addressed to
+127.0.0.1 or localhost, refuses changes that do not come from its own page, keeps no request log, makes no outside
+calls and has no telemetry. Fonts are bundled. In the container it listens on all addresses inside the container so
+the port mapping works; the `127.0.0.1:` in the port mapping keeps it reachable from your computer only. Do not
+commit your data folder to a public repository; the `.gitignore` leaves out `bankledger-data/` and
+`bankledger-out/`.
+
+## Measured, and what still fails
+
+`bankledger evaluate --variants 25` reads the sample set and 100 more invented statements with a known answer, with
+the layout found by the rules alone (no person fixing columns, which is harder than in the app). On 2026-12-08
+([report](reports/2026-12-08-evaluation.md)):
+
+| Set | Statements | Pages | Rows known | Rows exactly right | Result right | Planted bad rows caught | Good rows flagged |
+|---|---|---|---|---|---|---|---|
+| Sample set (4 layouts, 1 locked) | 5 | 13 | 275 | 275 | 5 of 5 | 1 of 1 | 0 |
+| More from the sample maker | 100 | 241 | 5,316 | 5,316 | 100 of 100 | 27 of 27 | 0 |
+
+"Exactly right" means date, description, reference, debit, credit and balance all equal the known answer.
+Reading, finding the layout and checking took about 0.05 seconds a page; through the app, which also draws a
+picture of every page, about 0.23 seconds a page. The locked sample asks for its password, a wrong password is
+refused with a plain message, and the scanned copy gets the "scanned" message.
+
+These numbers are on statements made by the same sample maker the reader was built against. They show the rules
+work on new rows, page breaks and planted faults. They do not show it works on your bank. Treat them as what it can
+do on known cases, not as a promise.
+
+**What fails, measured on two extra invented layouts:**
+
+- **Amounts on the last line of a wrapped description** (some banks print the description first and the amounts
+  at the bottom of the row). Amounts, dates and balances are still right and checked, so the statement ties out,
+  but 306 of 347 descriptions sit one row off. The app shows a warning: "Description text comes before the first
+  row". Do not use the descriptions from such a bank in 0.1.
+- **Headings printed on the first page only.** Rows are read, but a description that crosses a page break loses
+  its second part (2 of 347 rows), with no warning.
+
+**The proof checks money, not words.** A description joined to the wrong row, or a reference cut short, does not
+change any balance, so the proof cannot see it. Look over the descriptions the first time you use a new bank.
+
+Other limits:
+
+- Never run on a real bank's PDF yet.
+- Scanned statements are not read (version 0.2 may add text recognition).
+- A statement must have a running balance column. Without one, only the closing balance could be checked, and
+  version 0.1 does not read such statements.
+- Statements in other languages, other currencies, or with several accounts in one PDF are not handled.
+- Dates without a year (31 Oct) are not read.
+- The Tally file follows Tally's XML import format for vouchers but has not been imported into a real Tally yet.
+  Every entry goes to one other ledger (Suspense A/c by default) for you to sort in Tally.
+- The container image is built in the automated checks on every change, the app is started in it and asked for its
+  home page, and a sample statement is converted in it. `docker compose up` has not been tried.
+- One person at a time. There is no login: anyone who can use the computer can open the page while the app runs.
+
+## Command line (for people who script it)
+
+The app and the command line use the same data folder, layouts and history.
+
+| Command | What it does |
+|---|---|
+| `bankledger app [--data DIR] [--port N]` | The app in the browser (what run.bat and run.sh start) |
+| `bankledger convert FILE.pdf ... [--account NAME] [--out DIR] [--ledger NAME]` | Read, check and export. A new layout is shown and asked about (or `--yes`). Exit code 2 when a statement does not tie out; `--export-with-failures` to export it anyway, marked |
+| `bankledger watch FOLDER --account NAME [--out DIR] [--once]` | Read every new PDF that appears in a folder, with layouts already approved. The folder is only read |
+| `bankledger layouts` | List the layouts you approved |
+| `bankledger samples [--out DIR]` | Write the invented sample statements to a folder |
+| `bankledger evaluate [--variants N]` | Measure on invented statements with a known answer; dated report in `reports/` |
+
+Passwords on the command line: it asks for them (hidden) when it runs in a terminal, or reads the environment
+variable `BANKLEDGER_PASSWORD`. They are never saved.
+
+Layouts are small YAML files in `bankledger-data/templates/` with column positions and headings only, no statement
+text or amounts. See [docs/LAYOUTS.md](docs/LAYOUTS.md) to share one.
+
+Development: `pip install -e .[dev]`, `python -m pytest`. The sample statements are made again with
+`python -m bankledger.samples.generate bankledger/samples/files` (needs reportlab); the test suite checks the
+shipped files are exactly what it makes. Demo clips are recorded with `python scripts/record_demo.py --out
+recordings` (needs `python -m playwright install chromium` and ffmpeg).
+
+## Open source
+
+This project is completely open source. Use it, change it, or build on it.
+
+To request a feature or report a statement layout it could not read, open an issue on this repository. Please
+describe the layout (the headings, how amounts and dates are printed) and do not attach a real statement. Requests
+that make sense for this tool get added.
+
+## Licence
+
+MIT. See `LICENSE`. Copyright (c) 2026 Tenth Day Labs. Fonts in `bankledger/static/fonts/` are under the SIL Open
+Font License (files included). The sample statements are invented and free to use.

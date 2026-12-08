@@ -1,0 +1,63 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "23 4 * * 1"   # every Monday
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        python-version: ["3.10", "3.12"]
+        include:
+          - os: windows-latest
+            python-version: "3.12"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install
+        run: pip install .[dev]
+      - name: Browser for the page test
+        run: python -m playwright install --with-deps chromium
+        if: runner.os == 'Linux'
+      - name: Test
+        run: python -m pytest -q
+      - name: Evaluation
+        run: bankledger evaluate --out ci-report --variants 10
+      - uses: actions/upload-artifact@v4
+        with:
+          name: evaluation-${{ matrix.os }}-${{ matrix.python-version }}
+          path: ci-report/*.md
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the image
+        run: docker build -t bankledger .
+      - name: The command line works in the container
+        run: docker run --rm bankledger --version
+      - name: The app answers from the container
+        run: |
+          mkdir -p bankledger-data && chmod 777 bankledger-data
+          docker run -d --name bankledger-app -p 127.0.0.1:8766:8766 -v "$PWD/bankledger-data:/data" bankledger
+          for i in 1 2 3 4 5 6 7 8 9 10; do
+            if curl -fsS http://127.0.0.1:8766/ > /dev/null; then echo "the app answered"; exit 0; fi
+            sleep 2
+          done
+          docker logs bankledger-app
+          exit 1
+      - name: A sample statement is read in the container
+        run: |
+          mkdir -p work && chmod 777 work
+          docker run --rm -v "$PWD/work:/work" --entrypoint sh bankledger -c \
+            "bankledger samples --out /work/s && bankledger convert /work/s/peacock_2026-10.pdf --data /tmp/d --out /work/out --yes"
+          ls work/out

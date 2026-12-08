@@ -61,6 +61,25 @@ def measure(pdf: Path, truth: dict) -> dict:
             "date_format": t.date_format, "date_fill": t.date_fill}
 
 
+def _app_timing(truth: dict) -> dict:
+    """The same files through the app's own steps, which also draw a picture of every page (for the column screen
+    and the row pictures). This is the wait a person sees after dropping a file."""
+    from .store import Store
+    with tempfile.TemporaryDirectory() as td:
+        st = Store(td)
+        secs, pages = 0.0, 0
+        for s in truth["statements"]:
+            slug = st.create_account(s["file"], s["bank"])["slug"]
+            tok = st.save_upload(s["file"], (SAMPLES / s["file"]).read_bytes())["token"]
+            t0 = time.perf_counter()
+            r = st.read(slug, tok, s["password"] or None)
+            if r["status"] == "setup":
+                st.confirm(r["job"], st.proposal(r["job"])["template"])
+            secs += time.perf_counter() - t0
+            pages += s["pages"]
+    return {"pages": pages, "seconds": round(secs, 2), "seconds_per_page": round(secs / pages, 3)}
+
+
 def _sum(rs: list[dict]) -> dict:
     ok = [r for r in rs if "error" not in r]
     return {"statements": len(rs), "pages": sum(r.get("pages", 0) for r in ok),
@@ -96,13 +115,14 @@ def run(out: str | Path = "reports", variants: int = 0) -> dict:
         doc = R.read(SAMPLES / f)
         scanned.append({"file": f, "pages": len(doc.pages), "all_pages_without_text": all(p.scanned for p in doc.pages)})
     extra["scanned"] = scanned
+    extra["app"] = _app_timing(truth)
 
     var_rows, stress_rows = [], []
     if variants:
         from .samples.generate import LAYOUTS, STRESS, variant
         with tempfile.TemporaryDirectory() as td:
-            for lay in [k for k in LAYOUTS if k not in STRESS]:
-                for seed in range(1000, 1000 + variants):
+            for k, lay in enumerate([k for k in LAYOUTS if k not in STRESS]):
+                for seed in range(1000 + 1000 * k, 1000 + 1000 * k + variants):
                     tr = variant(lay, seed, td)
                     var_rows.append(measure(Path(td) / tr["file"], tr))
             for lay in STRESS:
@@ -150,6 +170,8 @@ def markdown(r: dict) -> str:
               f"not is the one with the planted row. Planted bad rows caught: {f['planted_caught']} of {f['planted']}. "
               f"Rows flagged that were not planted: {f['false_alarm_rows']}. {f['seconds_per_page']} seconds per page "
               "(reading the PDF, finding the layout, rows and the check; pictures of the pages are not included).", "",
+          f"Through the app's own steps, which also draw a picture of every page: {r['app']['seconds_per_page']} "
+          f"seconds per page ({r['app']['pages']} pages in {r['app']['seconds']} s).", "",
           f"Locked file: with no password the tool {r['password']['no password']}; with a wrong one it "
           f"{r['password']['wrong password']}.", ""]
     for s in r["scanned"]:
@@ -178,4 +200,9 @@ def markdown(r: dict) -> str:
             wf = ", ".join(f"{k} {n}" for k, n in d["wrong_fields"].items() if n) or "none"
             L.append(f"| {lay} | {d['what']} | {d['statements']} | {d['rows_exact']} of {d['rows_truth']} | {wf} | "
                      f"{d['ties_out']} tie out |")
+        L += ["", "Amounts, dates and balances were right on every row in both, so the proof passes. The proof checks "
+                  "money, not descriptions: here the descriptions are wrong and the statements still tie out. For "
+                  "the first kind (amounts on the last line) the app shows a warning that descriptions may sit one "
+                  "row off. For the second kind (headings on the first page only) a description that crosses a page "
+                  "break loses its second part, and there is no warning."]
     return "\n".join(L) + "\n"

@@ -1,0 +1,8 @@
+# docker compose up   then open http://127.0.0.1:8766
+services:
+  bankledger:
+    build: .
+    ports:
+      - "127.0.0.1:8766:8766"
+    volumes:
+      - ./bankledger-data:/data
