@@ -547,19 +547,19 @@ async def record(out: Path, url: str, store: Store, facts: dict, term_html: Path
         facts["clips"]["08_scanned_pdf"] = {"seconds": await rec.stop(out / "08_scanned_pdf.mp4")}
         facts["screens"]["08_scanned"] = {"message": await page.inner_text(".qi.stop .st")}
 
-        # ------------------------------------------------ 9: home with three accounts
+        # ------------------------------------------------ still: home with three accounts
         await page.goto(url)
         await ready(".acct")
-        await still("09_accounts")
+        await still("08b_accounts")
 
-        # ------------------------------------------------ 10: install and start (real output)
+        # ------------------------------------------------ 9: install and start (real output)
         await page.goto(term_html.resolve().as_uri())
         await hu.move(1000, 1300, 10)
         await rec.start()
         await page.wait_for_function("window.done === true", timeout=60000)
         await hu.wait(800)
-        await still("10_install_terminal")
-        facts["clips"]["10_install"] = {"seconds": await rec.stop(out / "10_install.mp4")}
+        await still("09_install_terminal")
+        facts["clips"]["09_install"] = {"seconds": await rec.stop(out / "09_install.mp4")}
         await browser.close()
 
 
