@@ -212,8 +212,8 @@ Layouts are small YAML files in `bankledger-data/templates/` with column positio
 text or amounts. See [docs/LAYOUTS.md](docs/LAYOUTS.md) to share one.
 
 Development: `pip install -e .[dev]`, `python -m pytest`. The sample statements are made again with
-`python -m bankledger.samples.generate bankledger/samples/files` (needs reportlab); the test suite checks the
-shipped files are exactly what it makes. Demo clips are recorded with `python scripts/record_demo.py --out
+`python -m bankledger.samples.generate bankledger/samples/files` (needs reportlab); the test suite checks that
+the shipped files match what it makes (the same words in the same places). Demo clips are recorded with `python scripts/record_demo.py --out
 recordings` (needs `python -m playwright install chromium` and ffmpeg).
 
 ## Open source
